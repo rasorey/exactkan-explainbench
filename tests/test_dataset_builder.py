@@ -108,6 +108,16 @@ def test_publication_metadata_identifies_creator_and_cc0() -> None:
     }
     assert metadata["files"] == {"enabled": True}
     assert deposit["rights"] == [{"id": "cc0-1.0"}]
+    assert {"id": "euroscivoc:933"} in deposit["subjects"]
+    assert deposit["related_identifiers"][0] == {
+        "identifier": (
+            "https://huggingface.co/google/t5-efficient-tiny/tree/"
+            "3441d7e8bf3f89841f366d39452b95200416e4a9"
+        ),
+        "scheme": "url",
+        "relation_type": {"id": "isderivedfrom"},
+        "resource_type": {"id": "model"},
+    }
     assert deposit["creators"] == [
         {
             "person_or_org": {

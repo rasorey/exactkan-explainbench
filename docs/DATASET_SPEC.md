@@ -86,6 +86,11 @@ preactivaciones ocultas y satisface:
 \sum_i IG_{ki}=f_k(x)-f_k(\bar{x}).
 \]
 
+`zenodo_payload.json` usa el esquema moderno de registros de
+Zenodo/InvenioRDM, con las dos afiliaciones del autor separadas y la licencia
+`cc0-1.0`. La plantilla legacy se conserva únicamente como referencia para la
+API histórica de deposiciones.
+
 ## Política de redistribución
 
 El release predeterminado no incluye el checkpoint original ni los parámetros

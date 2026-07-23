@@ -44,6 +44,12 @@
     "version": "0.1.0",
     "subjects": [
       {
+        "id": "euroscivoc:933"
+      },
+      {
+        "id": "mesh:D016571"
+      },
+      {
         "subject": "Kolmogorov-Arnold networks"
       },
       {
@@ -57,6 +63,28 @@
       },
       {
         "subject": "pretrained models"
+      }
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://huggingface.co/google/t5-efficient-tiny/tree/3441d7e8bf3f89841f366d39452b95200416e4a9",
+        "scheme": "url",
+        "relation_type": {
+          "id": "isderivedfrom"
+        },
+        "resource_type": {
+          "id": "model"
+        }
+      },
+      {
+        "identifier": "https://arxiv.org/abs/2109.10686",
+        "scheme": "url",
+        "relation_type": {
+          "id": "references"
+        },
+        "resource_type": {
+          "id": "publication-article"
+        }
       }
     ]
   },
