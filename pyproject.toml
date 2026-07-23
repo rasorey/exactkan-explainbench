@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "exact-kan-prototype"
+version = "0.1.0"
+description = "Prototype compiler between PyTorch ReLU MLPs and piecewise-linear KANs."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [
+    {name = "Rafael Asorey Cacheda", email = "rafael.asorey@upct.es"},
+]
+license = {file = "LICENSE"}
+dependencies = [
+    "numpy>=1.26",
+    "torch>=2.2",
+]
+
+[project.optional-dependencies]
+benchmark = [
+    "huggingface-hub>=0.25",
+    "sentencepiece>=0.2",
+    "transformers>=4.45,<6",
+]
+test = [
+    "pytest>=8",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]

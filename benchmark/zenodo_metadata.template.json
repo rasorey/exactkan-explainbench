@@ -1,0 +1,70 @@
+{
+  "access": {
+    "record": "public",
+    "files": "public"
+  },
+  "files": {
+    "enabled": true
+  },
+  "metadata": {
+    "resource_type": {
+      "id": "dataset"
+    },
+    "title": "ExactKAN ExplainBench: exact KAN explanations of public pretrained ReLU blocks",
+    "publication_date": "2026-07-24",
+    "creators": [
+      {
+        "person_or_org": {
+          "type": "personal",
+          "given_name": "Rafael",
+          "family_name": "Asorey Cacheda",
+          "identifiers": [
+            {
+              "scheme": "orcid",
+              "identifier": "0000-0003-0722-4181"
+            }
+          ]
+        },
+        "affiliations": [
+          {
+            "name": "Universidad Politécnica de Cartagena member of European University of Technology EUT+, Departamento de Tecnologías de la Información y las Comunicaciones, Escuela Técnica Superior de Ingeniería de Telecomunicación. Campus Muralla del Mar, C/ Doctor Fleming, s/n, 30202 Cartagena, España"
+          },
+          {
+            "name": "People Oriented Smart Technologies Laboratory (POSTLab), European University of Technology, European Union"
+          }
+        ]
+      }
+    ],
+    "description": "<p>Token-level activations, exact-equivalence reports, faithful local sensitivities and analytic straight-line Integrated Gradients obtained after algebraically converting a selected ReLU feed-forward block from a version-pinned public neural-network checkpoint into a piecewise-linear KAN. No fitting or retraining is used.</p><p>The release includes the exact source snapshot needed for reproduction, but does not redistribute the upstream checkpoint or functionally equivalent KAN parameters. Contact: Rafael Asorey Cacheda, <a href=\"mailto:rafael.asorey@upct.es\">rafael.asorey@upct.es</a>.</p>",
+    "rights": [
+      {
+        "id": "cc0-1.0"
+      }
+    ],
+    "version": "0.1.0",
+    "subjects": [
+      {
+        "subject": "Kolmogorov-Arnold networks"
+      },
+      {
+        "subject": "interpretability"
+      },
+      {
+        "subject": "neural network conversion"
+      },
+      {
+        "subject": "functional equivalence"
+      },
+      {
+        "subject": "pretrained models"
+      }
+    ]
+  },
+  "_publication_ready": false,
+  "_required_before_publication": [
+    "Validate the modern metadata and candidate ZIP in Zenodo Sandbox.",
+    "Reserve the production DOI and insert it into CITATION.cff.",
+    "Create a clean immutable source commit and v0.1.0 tag, then rebuild so provenance records both.",
+    "Upload the rebuilt ZIP to the production draft and verify its size and checksums before publishing."
+  ]
+}

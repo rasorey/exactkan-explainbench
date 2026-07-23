@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite the version-specific Zenodo record."
+title: "ExactKAN ExplainBench: exact KAN explanations of public pretrained ReLU blocks"
+type: dataset
+version: 0.1.0
+date-released: 2026-07-24
+license: CC0-1.0
+authors:
+  - family-names: "Asorey Cacheda"
+    given-names: "Rafael"
+    email: "rafael.asorey@upct.es"
+    orcid: "https://orcid.org/0000-0003-0722-4181"
+    affiliation: >-
+      Universidad Politécnica de Cartagena member of European University of
+      Technology EUT+, Departamento de Tecnologías de la Información y las
+      Comunicaciones, Escuela Técnica Superior de Ingeniería de
+      Telecomunicación. Campus Muralla del Mar, C/ Doctor Fleming, s/n, 30202
+      Cartagena, España; People Oriented Smart Technologies Laboratory
+      (POSTLab), European University of Technology, European Union
+abstract: >-
+  Token-level activations, numerical equivalence reports, exact local
+  sensitivities and analytic straight-line Integrated Gradients generated
+  after converting public pretrained ReLU blocks into piecewise-linear KANs.
+  The source checkpoint and functionally equivalent KAN parameters are not
+  redistributed.

@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "source": {
+    "provider": "huggingface_hub",
+    "repo_id": "google/t5-efficient-tiny",
+    "revision": "3441d7e8bf3f89841f366d39452b95200416e4a9",
+    "model_url": "https://huggingface.co/google/t5-efficient-tiny",
+    "revision_url": "https://huggingface.co/google/t5-efficient-tiny/tree/3441d7e8bf3f89841f366d39452b95200416e4a9",
+    "license": "Apache-2.0",
+    "paper": "https://arxiv.org/abs/2109.10686",
+    "files": [
+      "config.json",
+      "pytorch_model.bin",
+      "special_tokens_map.json",
+      "spiece.model",
+      "tokenizer.json",
+      "tokenizer_config.json"
+    ]
+  },
+  "adapter": {
+    "architecture": "T5ForConditionalGeneration",
+    "module_path": "encoder.block.0.layer.1.DenseReluDense",
+    "stack": "encoder",
+    "block_index": 0,
+    "block_kind": "Linear-ReLU-Linear",
+    "input_width": 256,
+    "hidden_width": 1024,
+    "output_width": 256,
+    "expected_feed_forward_proj": "relu"
+  },
+  "calibration": {
+    "corpus": "benchmark/corpora/calibration_v1.jsonl",
+    "max_length": 96,
+    "include_special_tokens": false
+  },
+  "explanation": {
+    "target_selection": "largest_mean_absolute_output",
+    "target_count": 8,
+    "baseline": "channel_mean",
+    "feature_semantics": "transformer_hidden_channels"
+  },
+  "redistribution": {
+    "include_source_checkpoint": false,
+    "include_equivalent_kan_parameters": false
+  }
+}

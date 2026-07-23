@@ -1,0 +1,45 @@
+{
+  "metadata": {
+    "title": "ExactKAN ExplainBench: exact KAN explanations of public pretrained ReLU blocks",
+    "upload_type": "dataset",
+    "publication_date": "2026-07-24",
+    "description": "Activations, exact-equivalence reports and faithful local and path explanations obtained after algebraically converting selected ReLU feed-forward blocks from version-pinned public neural-network checkpoints into piecewise-linear KANs. The release does not redistribute the source checkpoint or functionally equivalent KAN parameters.",
+    "creators": [
+      {
+        "name": "Asorey Cacheda, Rafael",
+        "affiliation": "Universidad Politécnica de Cartagena member of European University of Technology EUT+, Departamento de Tecnologías de la Información y las Comunicaciones, Escuela Técnica Superior de Ingeniería de Telecomunicación. Campus Muralla del Mar, C/ Doctor Fleming, s/n, 30202 Cartagena, España; People Oriented Smart Technologies Laboratory (POSTLab), European University of Technology, European Union",
+        "orcid": "0000-0003-0722-4181"
+      }
+    ],
+    "access_right": "open",
+    "license": "cc-zero",
+    "version": "0.1.0",
+    "notes": "Contact: Rafael Asorey Cacheda, rafael.asorey@upct.es. CC0-1.0 applies to the original contents of this dataset release. The upstream checkpoint is not included and remains governed by its Apache-2.0 license and model card.",
+    "keywords": [
+      "Kolmogorov-Arnold networks",
+      "interpretability",
+      "neural network conversion",
+      "functional equivalence",
+      "pretrained models"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://huggingface.co/google/t5-efficient-tiny/tree/3441d7e8bf3f89841f366d39452b95200416e4a9",
+        "relation": "isDerivedFrom",
+        "resource_type": "software"
+      },
+      {
+        "identifier": "https://arxiv.org/abs/2109.10686",
+        "relation": "references",
+        "resource_type": "publication-article"
+      }
+    ]
+  },
+  "_publication_ready": false,
+  "_required_before_publication": [
+    "Create a clean, immutable source commit and v0.1.0 tag, then rebuild the package so provenance records that commit.",
+    "Confirm that publication_date and CITATION.cff date-released match the actual release date.",
+    "Validate the metadata and files in the Zenodo sandbox before production publication.",
+    "Reserve or obtain the DOI and insert it into the final citation."
+  ]
+}
