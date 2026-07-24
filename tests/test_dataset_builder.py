@@ -109,6 +109,9 @@ def test_publication_metadata_identifies_creator_and_cc0() -> None:
     assert metadata["files"] == {"enabled": True}
     assert deposit["publisher"] == "Zenodo"
     assert deposit["rights"] == [{"id": "cc0-1.0"}]
+    assert metadata["_doi"] == "10.5281/zenodo.21533619"
+    assert metadata["_publication_ready"] is True
+    assert metadata["_required_before_publication"] == []
     assert {"id": "euroscivoc:933"} in deposit["subjects"]
     assert deposit["related_identifiers"][0] == {
         "identifier": (

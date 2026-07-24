@@ -117,11 +117,12 @@ Por precaución, el candidato no redistribuye el checkpoint ni los parámetros
 KAN equivalentes. El manifiesto referencia cada archivo upstream mediante una
 revisión inmutable y SHA-256. El ZIP incluye bajo `software/` la instantánea
 exacta del código necesario para reproducirlo, también dedicada mediante
-CC0-1.0. `metadata.json` conserva
-`_publication_ready: false` hasta que el paquete se regenere desde un commit y
-tag inmutables y se valide primero en el sandbox de Zenodo. El autor es Rafael
-Asorey Cacheda, con las afiliaciones normalizadas de UPCT y POSTLab, y los
-contenidos originales se publicarán bajo CC0-1.0.
+CC0-1.0. `metadata.json` declara `_publication_ready: true` una vez
+reconstruido desde el commit y la etiqueta inmutables de la versión, validado
+en Zenodo Sandbox e incorporado el DOI reservado. El autor es Rafael Asorey
+Cacheda, con las afiliaciones normalizadas de UPCT y POSTLab, y los contenidos
+originales se publican bajo CC0-1.0. El DOI de esta versión es
+`10.5281/zenodo.21533619`.
 
 ## Dos clases de explicación
 

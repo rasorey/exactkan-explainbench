@@ -4,6 +4,7 @@ title: "ExactKAN ExplainBench: exact KAN explanations of public pretrained ReLU 
 type: dataset
 version: 0.1.0
 date-released: 2026-07-24
+doi: 10.5281/zenodo.21533619
 license: CC0-1.0
 authors:
   - family-names: "Asorey Cacheda"

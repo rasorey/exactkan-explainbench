@@ -36,11 +36,7 @@
       }
     ]
   },
-  "_publication_ready": false,
-  "_required_before_publication": [
-    "Create a clean, immutable source commit and v0.1.0 tag, then rebuild the package so provenance records that commit.",
-    "Confirm that publication_date and CITATION.cff date-released match the actual release date.",
-    "Validate the metadata and files in the Zenodo sandbox before production publication.",
-    "Reserve or obtain the DOI and insert it into the final citation."
-  ]
+  "_doi": "10.5281/zenodo.21533619",
+  "_publication_ready": true,
+  "_required_before_publication": []
 }

@@ -89,11 +89,7 @@
       }
     ]
   },
-  "_publication_ready": false,
-  "_required_before_publication": [
-    "Validate the modern metadata and candidate ZIP in Zenodo Sandbox.",
-    "Reserve the production DOI and insert it into CITATION.cff.",
-    "Create a clean immutable source commit and v0.1.0 tag, then rebuild so provenance records both.",
-    "Upload the rebuilt ZIP to the production draft and verify its size and checksums before publishing."
-  ]
+  "_doi": "10.5281/zenodo.21533619",
+  "_publication_ready": true,
+  "_required_before_publication": []
 }

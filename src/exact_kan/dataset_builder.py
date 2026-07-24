@@ -475,6 +475,8 @@ def _build_into(
             sample_count=len(inputs64),
             selected_outputs=selected_outputs,
             equivalence_payload=equivalence_payload,
+            publication_ready=bool(metadata.get("_publication_ready")),
+            doi=metadata.get("_doi"),
         ),
         encoding="utf-8",
     )
@@ -898,10 +900,29 @@ def _dataset_readme(
     sample_count: int,
     selected_outputs: tuple[int, ...],
     equivalence_payload: dict[str, Any],
+    publication_ready: bool,
+    doi: Optional[str],
 ) -> str:
     exact = equivalence_payload["extracted_mlp_vs_kan"]
     path = equivalence_payload["path_explanation"]
-    return f"""# ExactKAN ExplainBench v0.1.0 — publication candidate
+    release_status = (
+        "publication release" if publication_ready else "publication candidate"
+    )
+    persistent_identifier = (
+        f"Version DOI: `https://doi.org/{doi}`."
+        if doi
+        else "A version DOI has not yet been assigned."
+    )
+    readiness_note = (
+        "`metadata.json` declares `_publication_ready: true`: this snapshot "
+        "was built for the immutable tagged release after Zenodo Sandbox "
+        "validation and DOI reservation."
+        if publication_ready
+        else "`metadata.json` declares `_publication_ready: false` until the "
+        "snapshot is built from a clean immutable commit and version tag, "
+        "validated in Zenodo Sandbox, and assigned its version DOI."
+    )
+    return f"""# ExactKAN ExplainBench v0.1.0 — {release_status}
 
 This snapshot contains {sample_count} token-level activation records from the
 first encoder feed-forward block of the version-pinned public
@@ -910,6 +931,8 @@ first encoder feed-forward block of the version-pinned public
 piecewise-linear KAN; no fitting or retraining was used.
 
 Selected output channels: {list(selected_outputs)}.
+
+{persistent_identifier}
 
 ## Verification
 
@@ -962,9 +985,7 @@ builder to download the checkpoint from Hugging Face and regenerate this
 snapshot. The exact source snapshot used by the builder is bundled under
 `software/` and licensed under CC0-1.0.
 
-`metadata.json` deliberately has `_publication_ready: false` until the package
-is rebuilt from a clean immutable commit and version tag, validated in the
-Zenodo sandbox, and assigned its final DOI.
+{readiness_note}
 """
 
 
