@@ -152,6 +152,7 @@ def test_publication_metadata_identifies_creator_and_cc0() -> None:
         ),
         "scheme": "url",
         "relation_type": {"id": "ispartof"},
+        "resource_type": {"id": "other"},
     }
     assert deposit["creators"] == [
         {

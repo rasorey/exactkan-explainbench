@@ -111,6 +111,9 @@
         "scheme": "url",
         "relation_type": {
           "id": "ispartof"
+        },
+        "resource_type": {
+          "id": "other"
         }
       }
     ]

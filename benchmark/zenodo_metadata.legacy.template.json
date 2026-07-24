@@ -36,7 +36,8 @@
       },
       {
         "identifier": "https://portalinvestigacion.upct.es/proyectos/921368/detalle",
-        "relation": "isPartOf"
+        "relation": "isPartOf",
+        "resource_type": "other"
       }
     ]
   },
