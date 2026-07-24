@@ -59,6 +59,14 @@ SOURCE_SNAPSHOT_PATHS = (
     "tests/test_t5_adapter.py",
 )
 
+FUNDING_ACKNOWLEDGEMENT = (
+    "Proyecto PID2023-148214OB-C21 financiado por "
+    "MICIU/AEI/10.13039/501100011033 y por FEDER, UE."
+)
+FUNDING_PROJECT_URL = (
+    "https://portalinvestigacion.upct.es/proyectos/921368/detalle"
+)
+
 
 @dataclass(frozen=True)
 class DatasetBuildResult:
@@ -976,6 +984,12 @@ Affiliations:
 
 The original contents of this release are dedicated under CC0-1.0. The
 upstream checkpoint is not included and remains governed by Apache-2.0.
+
+## Funding
+
+{FUNDING_ACKNOWLEDGEMENT}
+
+Project record: `{FUNDING_PROJECT_URL}`.
 
 ## Redistribution and reproduction
 

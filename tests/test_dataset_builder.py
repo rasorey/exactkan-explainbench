@@ -113,6 +113,29 @@ def test_publication_metadata_identifies_creator_and_cc0() -> None:
     assert metadata["_publication_ready"] is True
     assert metadata["_required_before_publication"] == []
     assert {"id": "euroscivoc:933"} in deposit["subjects"]
+    assert deposit["funding"] == [
+        {
+            "funder": {"id": "003x0zc53"},
+            "award": {
+                "title": {
+                    "en": (
+                        "BoND1: B6G Non-Cellular Technologies for "
+                        "Enhanced IoT Connectivity"
+                    )
+                },
+                "number": "PID2023-148214OB-C21",
+                "identifiers": [
+                    {
+                        "scheme": "url",
+                        "identifier": (
+                            "https://portalinvestigacion.upct.es/"
+                            "proyectos/921368/detalle"
+                        ),
+                    }
+                ],
+            },
+        }
+    ]
     assert deposit["related_identifiers"][0] == {
         "identifier": (
             "https://huggingface.co/google/t5-efficient-tiny/tree/"
@@ -121,6 +144,14 @@ def test_publication_metadata_identifies_creator_and_cc0() -> None:
         "scheme": "url",
         "relation_type": {"id": "isderivedfrom"},
         "resource_type": {"id": "model"},
+    }
+    assert deposit["related_identifiers"][-1] == {
+        "identifier": (
+            "https://portalinvestigacion.upct.es/"
+            "proyectos/921368/detalle"
+        ),
+        "scheme": "url",
+        "relation_type": {"id": "ispartof"},
     }
     assert deposit["creators"] == [
         {
@@ -158,6 +189,7 @@ def test_publication_metadata_identifies_creator_and_cc0() -> None:
         }
     ]
     assert "rafael.asorey@upct.es" in deposit["description"]
+    assert builder.FUNDING_ACKNOWLEDGEMENT in deposit["description"]
 
     license_text = (
         project_root / "benchmark/LICENSE"

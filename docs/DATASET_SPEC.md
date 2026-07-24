@@ -88,8 +88,11 @@ preactivaciones ocultas y satisface:
 
 `zenodo_payload.json` usa el esquema moderno de registros de
 Zenodo/InvenioRDM, con las dos afiliaciones del autor separadas y la licencia
-`cc0-1.0`. La plantilla legacy se conserva únicamente como referencia para la
-API histórica de deposiciones.
+`cc0-1.0`. También identifica de forma normalizada a la Agencia Estatal de
+Investigación mediante su ROR, registra la ayuda `PID2023-148214OB-C21` con
+título, número y URL, y conserva en la descripción la fórmula de reconocimiento
+exigida por la AEI. La plantilla legacy se conserva únicamente como referencia
+para la API histórica de deposiciones.
 
 ## Política de redistribución
 

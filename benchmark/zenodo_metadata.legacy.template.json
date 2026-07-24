@@ -4,7 +4,7 @@
     "upload_type": "dataset",
     "publication_date": "2026-07-24",
     "publisher": "Zenodo",
-    "description": "Activations, exact-equivalence reports and faithful local and path explanations obtained after algebraically converting selected ReLU feed-forward blocks from version-pinned public neural-network checkpoints into piecewise-linear KANs. The release does not redistribute the source checkpoint or functionally equivalent KAN parameters.",
+    "description": "Activations, exact-equivalence reports and faithful local and path explanations obtained after algebraically converting selected ReLU feed-forward blocks from version-pinned public neural-network checkpoints into piecewise-linear KANs. The release does not redistribute the source checkpoint or functionally equivalent KAN parameters. Funding acknowledgement (AEI wording): Proyecto PID2023-148214OB-C21 financiado por MICIU/AEI/10.13039/501100011033 y por FEDER, UE.",
     "creators": [
       {
         "name": "Asorey Cacheda, Rafael",
@@ -15,7 +15,7 @@
     "access_right": "open",
     "license": "cc-zero",
     "version": "0.1.0",
-    "notes": "Contact: Rafael Asorey Cacheda, rafael.asorey@upct.es. CC0-1.0 applies to the original contents of this dataset release. The upstream checkpoint is not included and remains governed by its Apache-2.0 license and model card.",
+    "notes": "Contact: Rafael Asorey Cacheda, rafael.asorey@upct.es. CC0-1.0 applies to the original contents of this dataset release. The upstream checkpoint is not included and remains governed by its Apache-2.0 license and model card. Proyecto PID2023-148214OB-C21 financiado por MICIU/AEI/10.13039/501100011033 y por FEDER, UE.",
     "keywords": [
       "Kolmogorov-Arnold networks",
       "interpretability",
@@ -33,6 +33,10 @@
         "identifier": "https://arxiv.org/abs/2109.10686",
         "relation": "references",
         "resource_type": "publication-article"
+      },
+      {
+        "identifier": "https://portalinvestigacion.upct.es/proyectos/921368/detalle",
+        "relation": "isPartOf"
       }
     ]
   },

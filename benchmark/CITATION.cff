@@ -23,4 +23,5 @@ abstract: >-
   sensitivities and analytic straight-line Integrated Gradients generated
   after converting public pretrained ReLU blocks into piecewise-linear KANs.
   The source checkpoint and functionally equivalent KAN parameters are not
-  redistributed.
+  redistributed. Proyecto PID2023-148214OB-C21 financiado por
+  MICIU/AEI/10.13039/501100011033 y por FEDER, UE.

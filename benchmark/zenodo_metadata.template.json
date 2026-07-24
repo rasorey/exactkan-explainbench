@@ -36,7 +36,7 @@
         ]
       }
     ],
-    "description": "<p>Token-level activations, exact-equivalence reports, faithful local sensitivities and analytic straight-line Integrated Gradients obtained after algebraically converting a selected ReLU feed-forward block from a version-pinned public neural-network checkpoint into a piecewise-linear KAN. No fitting or retraining is used.</p><p>The release includes the exact source snapshot needed for reproduction, but does not redistribute the upstream checkpoint or functionally equivalent KAN parameters. Contact: Rafael Asorey Cacheda, <a href=\"mailto:rafael.asorey@upct.es\">rafael.asorey@upct.es</a>.</p>",
+    "description": "<p>Token-level activations, exact-equivalence reports, faithful local sensitivities and analytic straight-line Integrated Gradients obtained after algebraically converting a selected ReLU feed-forward block from a version-pinned public neural-network checkpoint into a piecewise-linear KAN. No fitting or retraining is used.</p><p>The release includes the exact source snapshot needed for reproduction, but does not redistribute the upstream checkpoint or functionally equivalent KAN parameters. Contact: Rafael Asorey Cacheda, <a href=\"mailto:rafael.asorey@upct.es\">rafael.asorey@upct.es</a>.</p><p><strong>Funding acknowledgement (AEI wording):</strong> Proyecto PID2023-148214OB-C21 financiado por MICIU/AEI/10.13039/501100011033 y por FEDER, UE. <a href=\"https://portalinvestigacion.upct.es/proyectos/921368/detalle\">Project record</a>.</p>",
     "rights": [
       {
         "id": "cc0-1.0"
@@ -66,6 +66,25 @@
         "subject": "pretrained models"
       }
     ],
+    "funding": [
+      {
+        "funder": {
+          "id": "003x0zc53"
+        },
+        "award": {
+          "title": {
+            "en": "BoND1: B6G Non-Cellular Technologies for Enhanced IoT Connectivity"
+          },
+          "number": "PID2023-148214OB-C21",
+          "identifiers": [
+            {
+              "scheme": "url",
+              "identifier": "https://portalinvestigacion.upct.es/proyectos/921368/detalle"
+            }
+          ]
+        }
+      }
+    ],
     "related_identifiers": [
       {
         "identifier": "https://huggingface.co/google/t5-efficient-tiny/tree/3441d7e8bf3f89841f366d39452b95200416e4a9",
@@ -85,6 +104,13 @@
         },
         "resource_type": {
           "id": "publication-article"
+        }
+      },
+      {
+        "identifier": "https://portalinvestigacion.upct.es/proyectos/921368/detalle",
+        "scheme": "url",
+        "relation_type": {
+          "id": "ispartof"
         }
       }
     ]

@@ -124,6 +124,16 @@ Cacheda, con las afiliaciones normalizadas de UPCT y POSTLab, y los contenidos
 originales se publican bajo CC0-1.0. El DOI de esta versión es
 `10.5281/zenodo.21533619`.
 
+## Financiación
+
+Proyecto
+[`PID2023-148214OB-C21`](https://portalinvestigacion.upct.es/proyectos/921368/detalle)
+financiado por MICIU/AEI/10.13039/501100011033 y por FEDER, UE.
+
+La referencia reproduce la fórmula indicada por la Agencia Estatal de
+Investigación para los Proyectos de Generación de Conocimiento de 2023
+([instrucciones de comunicación y publicidad, anexo 1](https://www.aei.gob.es/sites/default/files/inline-files/20240301_Instrucciones-comunicacion-publicidad-ayudas%20OK.pdf)).
+
 ## Dos clases de explicación
 
 La explicación local usa la igualdad
