@@ -3,6 +3,7 @@
     "title": "ExactKAN ExplainBench: exact KAN explanations of public pretrained ReLU blocks",
     "upload_type": "dataset",
     "publication_date": "2026-07-24",
+    "publisher": "Zenodo",
     "description": "Activations, exact-equivalence reports and faithful local and path explanations obtained after algebraically converting selected ReLU feed-forward blocks from version-pinned public neural-network checkpoints into piecewise-linear KANs. The release does not redistribute the source checkpoint or functionally equivalent KAN parameters.",
     "creators": [
       {
