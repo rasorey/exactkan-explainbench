@@ -145,6 +145,12 @@ def test_publication_metadata_identifies_creator_and_cc0() -> None:
         "relation_type": {"id": "isderivedfrom"},
         "resource_type": {"id": "model"},
     }
+    assert deposit["related_identifiers"][-2] == {
+        "identifier": "https://github.com/rasorey/exactkan-explainbench",
+        "scheme": "url",
+        "relation_type": {"id": "issupplementedby"},
+        "resource_type": {"id": "software"},
+    }
     assert deposit["related_identifiers"][-1] == {
         "identifier": (
             "https://portalinvestigacion.upct.es/"
@@ -191,6 +197,18 @@ def test_publication_metadata_identifies_creator_and_cc0() -> None:
     ]
     assert "rafael.asorey@upct.es" in deposit["description"]
     assert builder.FUNDING_ACKNOWLEDGEMENT in deposit["description"]
+
+    legacy_metadata = json.loads(
+        (
+            project_root
+            / "benchmark/zenodo_metadata.legacy.template.json"
+        ).read_text(encoding="utf-8")
+    )
+    assert {
+        "identifier": "https://github.com/rasorey/exactkan-explainbench",
+        "relation": "isSupplementedBy",
+        "resource_type": "software",
+    } in legacy_metadata["metadata"]["related_identifiers"]
 
     license_text = (
         project_root / "benchmark/LICENSE"

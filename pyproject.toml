@@ -17,6 +17,11 @@ dependencies = [
     "torch>=2.2",
 ]
 
+[project.urls]
+Repository = "https://github.com/rasorey/exactkan-explainbench"
+Dataset = "https://zenodo.org/records/21533619"
+DOI = "https://doi.org/10.5281/zenodo.21533619"
+
 [project.optional-dependencies]
 benchmark = [
     "huggingface-hub>=0.25",

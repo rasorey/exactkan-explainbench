@@ -1,5 +1,7 @@
 # Compilador exacto MLP ↔ KAN: prototipo
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21533619.svg)](https://doi.org/10.5281/zenodo.21533619)
+
 Este repositorio convierte una MLP ReLU entrenada en una KAN lineal a trozos
 sin utilizar datos ni reentrenamiento, compila la KAN de vuelta a una MLP y
 genera explicaciones funcionalmente fieles.
@@ -7,6 +9,9 @@ genera explicaciones funcionalmente fieles.
 Incluye además el primer benchmark con un checkpoint público real:
 `google/t5-efficient-tiny`, fijado al commit
 `3441d7e8bf3f89841f366d39452b95200416e4a9`.
+
+Repositorio canónico:
+[`rasorey/exactkan-explainbench`](https://github.com/rasorey/exactkan-explainbench).
 
 ## Alcance actual
 
@@ -74,7 +79,7 @@ reconstructed_mlp = kan_to_mlp(kan)
 de cada arista. `local_affine_explanation` devuelve el Jacobiano local exacto
 de una salida seleccionada y su descomposición afín activa.
 
-## Benchmark público y candidato para Zenodo
+## Benchmark público y dataset en Zenodo
 
 El adaptador extrae
 `encoder.block.0.layer.1.DenseReluDense` del checkpoint
@@ -113,16 +118,33 @@ El resultado está en
 regenerable. Contiene activaciones, índice de tokens, explicaciones, esquema,
 entorno, procedencia y `SHA256SUMS`.
 
-Por precaución, el candidato no redistribuye el checkpoint ni los parámetros
-KAN equivalentes. El manifiesto referencia cada archivo upstream mediante una
-revisión inmutable y SHA-256. El ZIP incluye bajo `software/` la instantánea
-exacta del código necesario para reproducirlo, también dedicada mediante
-CC0-1.0. `metadata.json` declara `_publication_ready: true` una vez
+La versión publicada del dataset puede consultarse y descargarse desde
+[Zenodo](https://zenodo.org/records/21533619). Su DOI específico es
+[`10.5281/zenodo.21533619`](https://doi.org/10.5281/zenodo.21533619), y el DOI
+conceptual para todas las versiones es
+[`10.5281/zenodo.21533618`](https://doi.org/10.5281/zenodo.21533618).
+
+Por precaución, la versión publicada no redistribuye el checkpoint ni los
+parámetros KAN equivalentes. El manifiesto referencia cada archivo upstream
+mediante una revisión inmutable y SHA-256. El ZIP incluye bajo `software/` la
+instantánea exacta del código necesario para reproducirlo, también dedicada
+mediante CC0-1.0. `metadata.json` declara `_publication_ready: true` una vez
 reconstruido desde el commit y la etiqueta inmutables de la versión, validado
-en Zenodo Sandbox e incorporado el DOI reservado. El autor es Rafael Asorey
+en Zenodo Sandbox e incorporado el DOI. El autor es Rafael Asorey
 Cacheda, con las afiliaciones normalizadas de UPCT y POSTLab, y los contenidos
 originales se publican bajo CC0-1.0. El DOI de esta versión es
 `10.5281/zenodo.21533619`.
+
+## Cita
+
+Si utiliza el dataset, cite la versión publicada:
+
+> Asorey Cacheda, R. (2026). *ExactKAN ExplainBench: exact KAN explanations of
+> public pretrained ReLU blocks* (Version 0.1.0) [Dataset]. Zenodo.
+> https://doi.org/10.5281/zenodo.21533619
+
+GitHub reconoce también el archivo [`CITATION.cff`](CITATION.cff), que contiene
+la cita estructurada y enlaza tanto el código como el registro de Zenodo.
 
 ## Financiación
 

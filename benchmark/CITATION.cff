@@ -6,6 +6,8 @@ version: 0.1.0
 date-released: 2026-07-24
 doi: 10.5281/zenodo.21533619
 license: CC0-1.0
+repository-code: "https://github.com/rasorey/exactkan-explainbench"
+url: "https://zenodo.org/records/21533619"
 authors:
   - family-names: "Asorey Cacheda"
     given-names: "Rafael"

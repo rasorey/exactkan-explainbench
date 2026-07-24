@@ -35,6 +35,11 @@
         "resource_type": "publication-article"
       },
       {
+        "identifier": "https://github.com/rasorey/exactkan-explainbench",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      },
+      {
         "identifier": "https://portalinvestigacion.upct.es/proyectos/921368/detalle",
         "relation": "isPartOf",
         "resource_type": "other"
