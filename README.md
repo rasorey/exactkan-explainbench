@@ -75,9 +75,152 @@ kan = mlp_to_kan(trained_mlp)
 reconstructed_mlp = kan_to_mlp(kan)
 ```
 
+## Auditor rápido de interpretabilidad y sesgos
+
+El paquete incluye un orquestador que combina conversión, explicación local,
+IG, certificados de región, métricas por subgrupos y cribado de variables
+proxy mediante asociación más una intervención directa al baseline. No
+reentrena ni modifica la red:
+
+```python
+from exact_kan import AuditConfig, audit_model, generate_audit_report
+
+resultado = audit_model(
+    trained_mlp,
+    X_test,
+    feature_names=["edad", "ingresos", "código_postal"],
+    targets=y_test,
+    sensitive_features={"sexo": sexo_test},
+    config=AuditConfig(output_index=0),
+)
+
+generate_audit_report(resultado.to_dict(), "artifacts/mi-auditoria")
+```
+
+Para ejecutar la demostración determinista con un proxy sembrado:
+
+```bash
+.venv/bin/python scripts/run_auditor_demo.py --overwrite
+```
+
+Para un modelo propio se incluye `scripts/run_auditor.py`: recibe una factoría
+PyTorch de confianza, un `state_dict` opcional y un NPZ con el conjunto de
+evaluación. El formato y un ejemplo completo están en
+[`docs/AUDITOR.md`](docs/AUDITOR.md#ejecución-sobre-un-checkpoint-propio).
+
+También puede generarse un informe sobre el checkpoint público de OpenXAI ya
+fijado por checksum en este repositorio:
+
+```bash
+.venv/bin/python scripts/run_openxai_auditor.py \
+  --local-files-only --overwrite
+```
+
+Este segundo informe explica una red realmente entrenada, pero no evalúa
+equidad porque el conjunto Gaussian no publica atributos protegidos.
+
+La validación científica piloto usa además el checkpoint público OpenXAI
+Adult (`13→100→100→2`) y un proxy funcional con verdad conocida:
+
+```bash
+PYTHONPATH=src .venv/bin/python \
+  scripts/run_adult_auditor_benchmark.py --offline --overwrite
+```
+
+El diseño cruza dos niveles de asociación, cinco dosis y cinco semillas (50
+condiciones). La `v0.1` se conserva como `PILOT_FAIL`: cuatro hipótesis pasaron
+y una puerta basada en un efecto normalizado dentro de la ejecución no alcanzó
+su umbral. La `v0.2`, declarada explícitamente post hoc, sustituyó esa magnitud
+por el cambio absoluto del margen con oráculo exacto y obtuvo `PILOT_PASS`.
+Esto es evidencia exploratoria y trazable, no una validación confirmatoria.
+El protocolo, la justificación y ambos resultados permanecen disponibles en
+[`docs/AUDITOR_SCIENTIFIC_VALIDATION.md`](docs/AUDITOR_SCIENTIFIC_VALIDATION.md)
+y `artifacts/adult-auditor-benchmark-v0.*.0/`.
+
+El resultado incluye un JSON estructurado, un informe HTML accesible y seis
+gráficos. En la ejecución de referencia, el auditor identifica
+`proxy_grupo` como primer candidato, encuentra un gap de selección de `0.275`
+y obtiene para ese candidato un score heurístico de `0.422`; además verifica
+la equivalencia MLP–KAN con error absoluto máximo de `3.55e-15`.
+
+El backend es algebraicamente exacto para `Sequential(Linear, ReLU, ...,
+Linear)`. Otras redes PyTorch diferenciables usan un backend explícitamente
+etiquetado como aproximado: los gradientes locales provienen de autograd y los
+IG se integran numéricamente. Una diferencia por grupos o un candidato a proxy
+es una señal para investigar, no una demostración causal o jurídica de
+discriminación. El contrato completo se describe en
+[`docs/AUDITOR.md`](docs/AUDITOR.md).
+
 `PiecewiseLinearKANLayer.edge_values(x)` devuelve la contribución individual
 de cada arista. `local_affine_explanation` devuelve el Jacobiano local exacto
 de una salida seleccionada y su descomposición afín activa.
+
+Para redes ReLU profundas, el repositorio enumera exactamente todos los
+intervalos afines del camino recto e integra su Jacobiano constante:
+
+```python
+from exact_kan import (
+    explain_relu_kan_paths_exact,
+    explain_relu_mlp_paths_exact,
+)
+
+mlp_path = explain_relu_mlp_paths_exact(
+    trained_mlp, inputs, [output_index], baseline=baseline
+)
+kan_path = explain_relu_kan_paths_exact(
+    kan, inputs, [output_index], baseline=baseline
+)
+
+assert mlp_path.max_path_completeness_error < 1e-10
+```
+
+El modo estricto rechaza un camino que siga una frontera ReLU durante un
+intervalo de longitud positiva. `boundary_policy="zero"` permite aplicar de
+forma explícita la convención de PyTorch y conserva el diagnóstico de
+ambigüedad.
+
+## Piloto OpenXAI Gaussian en desarrollo
+
+La línea de trabajo para `v0.2` añade una ANN tabular pública ya entrenada,
+procedente de OpenXAI:
+
+```text
+Linear(20,100) → ReLU → Linear(100,100) → ReLU → Linear(100,2)
+```
+
+El análisis convierte los logits completos y el margen binario
+\(z_1-z_0\), calcula IG exactos profundos en la MLP y la KAN, certifica la
+región afín de cada entrada, compara los coeficientes locales y de camino con
+la señal generativa reconstruida y ejecuta controles metamórficos de
+permutación y reescalado positivo. Los artefactos se descargan desde Harvard
+Dataverse y se verifican por tamaño y SHA-256 antes de cargar el `state_dict`
+con `weights_only=True`.
+
+Ejecución completa:
+
+```bash
+.venv/bin/python scripts/run_openxai_gaussian_pilot.py
+```
+
+Reproducción sin red después de llenar la caché:
+
+```bash
+.venv/bin/python scripts/run_openxai_gaussian_pilot.py \
+  --local-files-only --overwrite
+```
+
+El informe regenerable se escribe en
+`artifacts/openxai-gaussian-pilot-v0.2.1/report.json`. Este piloto es
+exploratorio: el checkpoint original ajustó un escalador separado sobre test
+y consultó test durante el entrenamiento. El análisis primario corrige el
+primer problema aplicando únicamente el escalador ajustado con train, pero no
+puede convertir el test publicado en un holdout independiente.
+
+La formulación, el protocolo y el informe narrativo están en:
+
+- [`docs/THEORY.md`](docs/THEORY.md);
+- [`docs/EXPERIMENT_PROTOCOL.md`](docs/EXPERIMENT_PROTOCOL.md);
+- [`docs/OPENXAI_GAUSSIAN_PILOT.md`](docs/OPENXAI_GAUSSIAN_PILOT.md).
 
 ## Benchmark público y dataset en Zenodo
 
@@ -219,8 +362,8 @@ experimentos adicionales.
 
 ## Siguientes hitos
 
-1. Añadir más checkpoints públicos ReLU y bloques de distintas capas.
-2. Incorporar un modelo tabular con características humanas y licencia clara.
-3. Certificar explícitamente la región afín y la distancia a sus fronteras.
-4. Canonizar umbrales y simplificar aristas sin alterar la función.
-5. Editar una KAN, recompilarla y verificar automáticamente la modificación.
+1. Publicar y verificar el sello inicial del protocolo ACSIncome v1.0.0.
+2. Ejecutar la ingestión ciega y entrenar las 30 semillas registradas.
+3. Publicar y verificar el segundo sello previo al desbloqueo de evaluación.
+4. Ejecutar una sola vez H1–H4 y publicar también cualquier fallo o desviación.
+5. Extender la validación a más arquitecturas ReLU y dominios públicos.

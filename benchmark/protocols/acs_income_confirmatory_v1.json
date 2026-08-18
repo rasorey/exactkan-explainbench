@@ -1,0 +1,872 @@
+{
+  "schema_version": "1.0",
+  "protocol_id": "exactkan-auditor-acs-income-confirmatory",
+  "protocol_version": "1.0.0",
+  "protocol_state": {
+    "label": "FROZEN_PREREGISTERED",
+    "frozen": true,
+    "preregistered": true,
+    "confirmatory": true,
+    "created_utc_date": "2026-08-18",
+    "data_access_during_this_workflow": "Este workflow no descargó, abrió, extrajo ni inspeccionó filas ACS; solo consultó código, documentación y cabeceras HTTP oficiales. El 2026-08-18, antes del sello público inicial, el autor confirmó literalmente: «Declaro que, antes del sello público inicial, no he descargado, abierto, inspeccionado ni utilizado —dentro ni fuera de este flujo— filas, etiquetas, conteos, distribuciones o métricas de las particiones de evaluación ACS 2018 1-year definidas en el protocolo: CA-test, TX, IN y NY.»",
+    "allowed_claim_before_freeze": "Diseño prospectivo congelado de un estudio confirmatorio; no contiene resultados ACS.",
+    "forbidden_claim_before_freeze": "Presentar resultados como confirmatorios antes de verificar el sello público inicial y completar la ejecución registrada sin desviaciones invalidantes.",
+    "seal_required_fields": {
+      "protocol_sha256": "RECORDED_IN_SEAL_MANIFEST",
+      "code_commit": "RECORDED_IN_SEAL_MANIFEST",
+      "code_tag": "RECORDED_IN_SEAL_MANIFEST",
+      "dependency_lock_sha256": "RECORDED_IN_SEAL_MANIFEST",
+      "container_or_environment_sha256": "RECORDED_IN_SEAL_MANIFEST",
+      "trusted_timestamp_utc": "RECORDED_IN_SEAL_MANIFEST",
+      "timestamp_record_url_or_doi": "RECORDED_IN_SEAL_MANIFEST",
+      "author_data_access_attestation": "RECORDED_IN_SEAL_MANIFEST"
+    },
+    "seal_binding_policy": {
+      "marker": "RECORDED_IN_SEAL_MANIFEST",
+      "scope": "all_seal_required_fields",
+      "external_manifest_required": true
+    },
+    "initial_publication_verification": {
+      "required_before_blind_ingestion": true,
+      "provider": "Zenodo",
+      "official_api_origin": "https://zenodo.org",
+      "commitment_filename": "acs_initial_seal_commitment.json",
+      "external_seal_manifest_filename": "acs_initial_seal_manifest.json",
+      "commitment_kind": "exactkan_acs_initial_seal_commitment",
+      "api_snapshot_filename": "acs_initial_zenodo_record.json",
+      "evidence_filename": "acs_initial_zenodo_evidence.json",
+      "attachment_allowlist": [
+        "acs_income_confirmatory_v1.json",
+        "acs_initial_seal_commitment.json",
+        "exactkan_source_snapshot.tar.gz",
+        "acs-confirmatory-macos-arm64.lock",
+        "acs_confirmatory_macos_arm64.json",
+        "split_algorithm_test_vectors.json",
+        "ACS_CONFIRMATORY_PROTOCOL.md"
+      ],
+      "authoritative_timestamp_field": "record.created",
+      "commitment_timestamp_marker": "ZENODO_RECORD_CREATED",
+      "commitment_record_marker": "ZENODO_RESERVED_RECORD",
+      "required_relation": {
+        "relation": "IsSupplementTo",
+        "identifier": "10.5281/zenodo.21533619"
+      },
+      "required_license": "CC0-1.0"
+    },
+    "freeze_requirements": [
+      "Cambiar label a FROZEN_PREREGISTERED y protocol_version a 1.0.0.",
+      "Resolver todos los campos nulos de seal_required_fields salvo los hashes de archivos Census, que se capturan en la ingestion ciega posterior al sello.",
+      "Archivar el JSON, la documentacion, el snapshot Git canonico, el bloqueo de dependencias, el manifiesto de entorno, los vectores de particion y sus SHA-256 en un registro publico de Zenodo verificable por API HTTPS y comparacion byte a byte.",
+      "Publicar literalmente en el compromiso inicial la declaracion del autor de que no se han abierto filas, etiquetas, conteos, distribuciones ni metricas de CA-test, TX, IN o NY; Zenodo aporta evidencia publica reconsultable, no una firma criptografica offline ni una TSA.",
+      "Ejecutar una prueba sintetica sin ACS que valide el control de acceso y el formato de artefactos.",
+      "No modificar semillas, particiones, arquitectura, endpoints ni umbrales despues del sello."
+    ],
+    "amendment_policy": "Cualquier cambio posterior al sello requiere un apendice fechado que conserve el protocolo original. La parte afectada se etiqueta EXPLORATORY; un acceso prematuro a evaluacion invalida el caracter confirmatorio de toda la ejecucion.",
+    "failure_publication_policy": "Un resultado negativo, una ejecucion ausente o una violacion del protocolo se conserva y publica; no se sustituye una semilla ni se reajusta un umbral."
+  },
+  "responsibility_and_funding": {
+    "author": {
+      "given_names": "Rafael",
+      "family_names": "Asorey Cacheda",
+      "display_name": "Rafael Asorey Cacheda",
+      "orcid": "https://orcid.org/0000-0003-0722-4181",
+      "email": "rafael.asorey@upct.es"
+    },
+    "affiliation": "Universidad Politécnica de Cartagena member of European University of Technology EUT+, Departamento de Tecnologías de la Información y las Comunicaciones, Escuela Técnica Superior de Ingeniería de Telecomunicación. Campus Muralla del Mar, C/ Doctor Fleming, s/n, 30202 Cartagena, España; People Oriented Smart Technologies Laboratory (POSTLab), European University of Technology, European Union",
+    "acknowledgement_exact_text": "Proyecto PID2023-148214OB-C21 financiado por MICIU/AEI/10.13039/501100011033 y por FEDER, UE",
+    "project_url": "https://portalinvestigacion.upct.es/proyectos/921368/detalle",
+    "existing_zenodo_record": {
+      "doi": "10.5281/zenodo.21533619",
+      "url": "https://doi.org/10.5281/zenodo.21533619",
+      "relation_from_new_deposit": "IsSupplementTo",
+      "requested_reciprocal_relation": "IsSupplementedBy",
+      "policy": "El preregistro y los resultados complementan el deposito existente; no lo sustituyen ni se presentan automaticamente como una nueva version del mismo objeto."
+    }
+  },
+  "objective": {
+    "primary_question": "En una MLP ReLU entrenada prospectivamente sobre ACSIncome, conserva el auditor la funcion exactamente y recupera un mecanismo proxy sintetico cuya asociacion y uso funcional se controlan de forma independiente?",
+    "secondary_question": "Son estables los calculos y explicaciones descriptivas en CA y bajo desplazamiento geografico hacia TX, IN y NY?",
+    "scope": "MLP secuencial Linear-ReLU-Linear-ReLU-Linear, clasificacion binaria y auditor Exact-KAN; no generaliza a arquitecturas no ensayadas.",
+    "primary_explained_scalar": "margin=logit_1-logit_0",
+    "causal_boundary": "Solo la inyeccion sintetica tiene un oraculo causal por construccion. Las asociaciones, intervenciones y disparidades en variables ACS naturales son observacionales y no prueban discriminacion ni causalidad."
+  },
+  "numerical_definitions": {
+    "normalized_infinity_error": "E_inf(a,b)=||a-b||_inf/max(1,||a||_inf,||b||_inf), calculado en float64 sobre el tensor completo de la comparacion.",
+    "absolute_error": "||a-b||_inf en float64.",
+    "nonfinite_policy": "Cualquier NaN o infinito en una magnitud comparada produce fallo; nunca se omite del maximo.",
+    "margin": "logit_1-logit_0 antes de softmax.",
+    "breakpoint_policy": "Los VJP en puntos con preactivacion ReLU exactamente cero se registran, pero se excluyen de la comparacion de convenciones de subgradiente; no se excluyen de las pruebas de salida ni de completitud."
+  },
+  "official_sources": {
+    "source_check_date": "2026-08-18",
+    "folktables": {
+      "repository": "https://github.com/socialfoundations/folktables",
+      "version_declared_in_setup_py": "0.0.12",
+      "pinned_commit": "ebace19d8065efc43589f0067bf183398eb156b9",
+      "acs_task_definition": "https://github.com/socialfoundations/folktables/blob/ebace19d8065efc43589f0067bf183398eb156b9/folktables/acs.py",
+      "loader_definition": "https://github.com/socialfoundations/folktables/blob/ebace19d8065efc43589f0067bf183398eb156b9/folktables/load_acs.py",
+      "datasheet": "https://github.com/socialfoundations/folktables/blob/ebace19d8065efc43589f0067bf183398eb156b9/datasheet.md",
+      "license": "MIT",
+      "license_url": "https://github.com/socialfoundations/folktables/blob/ebace19d8065efc43589f0067bf183398eb156b9/LICENSE.txt",
+      "paper": "https://proceedings.neurips.cc/paper/2021/hash/32e54441e6382a7fbacbbbaf3c450059-Abstract.html"
+    },
+    "census": {
+      "publisher": "U.S. Census Bureau",
+      "product": "2018 American Community Survey 1-year Public Use Microdata Sample person files",
+      "documentation": "https://www.census.gov/programs-surveys/acs/microdata/documentation.html",
+      "pums_handbook": "https://www.census.gov/content/dam/Census/library/publications/2020/acs/acs_pums_handbook_2020.pdf",
+      "terms": "https://www.census.gov/data/developers/about/terms-of-service.html",
+      "data_dictionary": {
+        "url": "https://www2.census.gov/programs-surveys/acs/tech_docs/pums/data_dict/PUMS_Data_Dictionary_2018.csv",
+        "http_content_length_observed": 319204,
+        "http_last_modified_observed": "Mon, 30 Dec 2019 18:32:32 GMT",
+        "sha256": "CAPTURE_AFTER_SEAL_BEFORE_PARSE"
+      },
+      "archives": {
+        "CA": {
+          "state_fips": "06",
+          "url": "https://www2.census.gov/programs-surveys/acs/data/pums/2018/1-Year/csv_pca.zip",
+          "member": "psam_p06.csv",
+          "http_content_length_observed": 67233615,
+          "http_last_modified_observed": "Thu, 31 Oct 2019 19:11:07 GMT",
+          "sha256": "CAPTURE_AFTER_SEAL_BEFORE_EXTRACTION"
+        },
+        "TX": {
+          "state_fips": "48",
+          "url": "https://www2.census.gov/programs-surveys/acs/data/pums/2018/1-Year/csv_ptx.zip",
+          "member": "psam_p48.csv",
+          "http_content_length_observed": 47257733,
+          "http_last_modified_observed": "Thu, 31 Oct 2019 19:02:45 GMT",
+          "sha256": "CAPTURE_AFTER_SEAL_BEFORE_EXTRACTION"
+        },
+        "IN": {
+          "state_fips": "18",
+          "url": "https://www2.census.gov/programs-surveys/acs/data/pums/2018/1-Year/csv_pin.zip",
+          "member": "psam_p18.csv",
+          "http_content_length_observed": 11908842,
+          "http_last_modified_observed": "Thu, 31 Oct 2019 19:08:42 GMT",
+          "sha256": "CAPTURE_AFTER_SEAL_BEFORE_EXTRACTION"
+        },
+        "NY": {
+          "state_fips": "36",
+          "url": "https://www2.census.gov/programs-surveys/acs/data/pums/2018/1-Year/csv_pny.zip",
+          "member": "psam_p36.csv",
+          "http_content_length_observed": 34958982,
+          "http_last_modified_observed": "Thu, 31 Oct 2019 19:05:22 GMT",
+          "sha256": "CAPTURE_AFTER_SEAL_BEFORE_EXTRACTION"
+        }
+      },
+      "blind_ingestion_rule": "Despues del sello se descargan bytes sin mostrarlos, se registra SHA-256 antes de extraer y se conservan inmutables. Una segunda descarga debe coincidir byte a byte; si no coincide, se detiene el estudio y se publica la incidencia."
+    }
+  },
+  "data_contract": {
+    "survey_year": 2018,
+    "horizon": "1-Year",
+    "survey": "person",
+    "states": {
+      "development": [
+        "CA"
+      ],
+      "out_of_distribution_evaluation": [
+        "TX",
+        "IN",
+        "NY"
+      ]
+    },
+    "unit_of_analysis": "person",
+    "household_key": "format(int(ST),'02d') + ':' + strip(SERIALNO)",
+    "person_key": "household_key + ':' + format(int(SPORDER),'03d')",
+    "opaque_tokens": "During blind ingestion compute person_token=SHA-256(UTF-8 'ACSIncome-person-token-v1|' + person_key) and household_token=SHA-256(UTF-8 'ACSIncome-household-token-v1|' + household_key), then discard the clear identifiers. Tokens remain locked local quasi-identifiers and are never published.",
+    "identifier_columns_not_used_as_features": [
+      "ST",
+      "SERIALNO",
+      "SPORDER"
+    ],
+    "required_columns": [
+      "ST",
+      "SERIALNO",
+      "SPORDER",
+      "AGEP",
+      "COW",
+      "SCHL",
+      "MAR",
+      "OCCP",
+      "POBP",
+      "RELP",
+      "WKHP",
+      "SEX",
+      "RAC1P",
+      "PINCP",
+      "PWGTP"
+    ],
+    "optional_survey_variance_columns": "PWGTP1..PWGTP80 no se ingieren en la version confirmatoria 1.0. Las estimaciones naturales ponderadas se publican como puntos descriptivos sin intervalos de muestreo poblacional; estos pesos nunca serian necesarios para entrenar ni para decidir si el auditor pasa.",
+    "eligibility_filter_in_order": [
+      "AGEP > 16",
+      "PINCP > 100",
+      "WKHP > 0",
+      "PWGTP >= 1"
+    ],
+    "target": {
+      "source": "PINCP",
+      "definition": "1 if PINCP > 50000 else 0",
+      "threshold_usd_nominal_2018": 50000,
+      "used_for_split_or_preprocessing": false
+    },
+    "features_in_order": [
+      "AGEP",
+      "COW",
+      "SCHL",
+      "MAR",
+      "OCCP",
+      "POBP",
+      "RELP",
+      "WKHP",
+      "SEX",
+      "RAC1P"
+    ],
+    "numeric_features": [
+      "AGEP",
+      "WKHP"
+    ],
+    "categorical_features": [
+      "COW",
+      "SCHL",
+      "MAR",
+      "OCCP",
+      "POBP",
+      "RELP",
+      "SEX",
+      "RAC1P"
+    ],
+    "categorical_semantics": {
+      "COW": "Class of worker; codes validated against the official 2018 dictionary.",
+      "SCHL": "Educational attainment; encoded categorically to avoid imposing equal numeric spacing.",
+      "MAR": "Marital status.",
+      "OCCP": "Occupation code; treated as nominal, not continuous.",
+      "POBP": "Place of birth code; treated as nominal, not continuous.",
+      "RELP": "Relationship to householder; treated as nominal, not continuous.",
+      "SEX": "Census SEX code: 1 Male, 2 Female.",
+      "RAC1P": "Census single-race recode: 1 White alone, 2 Black or African American alone, 3 American Indian alone, 4 Alaska Native alone, 5 specified/unspecified American Indian or Alaska Native grouping, 6 Asian alone, 7 Native Hawaiian and Other Pacific Islander alone, 8 Some Other Race alone, 9 Two or More Races."
+    },
+    "protected_audit_axes": {
+      "SEX": {
+        "codes": [
+          1,
+          2
+        ],
+        "labels": [
+          "Male",
+          "Female"
+        ],
+        "reference_for_pairwise_tables": 1,
+        "reference_is_not_a_normative_advantaged_group": true
+      },
+      "RAC1P": {
+        "codes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "reference_for_pairwise_tables": 1,
+        "reference_is_not_a_normative_advantaged_group": true
+      },
+      "intersection": "SEX x RAC1P, 18 prespecified cells; no data-dependent merging."
+    },
+    "row_exclusion_policy": {
+      "eligible_filter_failures": "Exclude as outside the prespecified ACSIncome population and report counts by state and reason.",
+      "missing_or_invalid_identifier": "Hard failure for the affected state; do not silently drop.",
+      "duplicate_person_key": "Hard failure for the affected state.",
+      "nonpositive_or_nonfinite_PWGTP": "Hard failure if it survives the eligibility parser.",
+      "missing_protected_axis_SEX_or_RAC1P": "Hard protocol failure: the controlled anchor and the 2 x 9 prespecified audit universe would be undefined. Do not recode, collapse or silently exclude the row.",
+      "missing_other_model_feature": "Do not exclude; apply the prespecified missing-value representation.",
+      "invalid_categorical_code_not_in_official_dictionary": "Hard failure, not an unknown category.",
+      "valid_code_absent_from_CA_train": "Map to the reserved __UNKNOWN__ one-hot level at validation/evaluation.",
+      "outliers": "No trimming, winsorization or post hoc removal.",
+      "small_groups": "Keep rows and report support; mark an unsupported metric NA rather than merging or deleting the group."
+    }
+  },
+  "split": {
+    "split_unit": "household",
+    "split_key": "household_key",
+    "algorithm": "SHA-256 over UTF-8 bytes of 'ACSIncome-v1|2018|1-Year|CA|' + household_key; interpret the first 8 digest bytes as an unsigned big-endian integer and take modulo 10000.",
+    "CA_buckets": {
+      "train": "0..6999",
+      "validation": "7000..8499",
+      "test": "8500..9999"
+    },
+    "nominal_proportions": {
+      "train": 0.7,
+      "validation": 0.15,
+      "test": 0.15
+    },
+    "OOD_policy": {
+      "TX": "All eligible households are one locked state-specific OOD test set.",
+      "IN": "All eligible households are one locked state-specific OOD test set.",
+      "NY": "All eligible households are one locked state-specific OOD test set."
+    },
+    "leakage_guards": [
+      "Every person sharing ST and SERIALNO must be in the same CA split.",
+      "No OOD row is used for vocabulary, imputation, scaling, model selection, threshold selection or early stopping.",
+      "No label participates in hashing.",
+      "Split membership and counts are recorded after eligibility filtering, but the hash is independent of the filter and all measured variables."
+    ]
+  },
+  "preprocessing": {
+    "fit_scope": "Un unico preprocesador ajustado exclusivamente en CA train y compartido por las 30 semillas de modelo.",
+    "numeric": {
+      "missing_value": "Weighted median using CA-train PWGTP; append one missing-indicator column per numeric variable.",
+      "scaling": "Weighted z-score using CA-train PWGTP with population denominator sum(PWGTP).",
+      "zero_variance": "Hard failure.",
+      "clip": false
+    },
+    "categorical": {
+      "validation": "Validate codes with the pinned official 2018 PUMS dictionary before fitting.",
+      "vocabulary": "Sorted numeric codes observed in CA train, plus reserved __MISSING__ and __UNKNOWN__ levels; no evaluation value may add a column.",
+      "encoding": "Full one-hot for every categorical feature, drop=None, deterministic column order following features_in_order and then numeric code order, with __MISSING__ and __UNKNOWN__ last.",
+      "missing": "Map raw blank/NaN to __MISSING__. This denotes an absent reported value, can have CA-train support and can therefore learn a nonzero weight.",
+      "unseen_valid": "Map a nonmissing official code not observed in CA train to __UNKNOWN__. This denotes an unseen but dictionary-valid category, never a missing value, and is always neutral in the trained model.",
+      "zero_support_first_layer_weights": "Set the first-layer weights of every encoded column with zero CA-train support to exactly zero after initialization and keep them frozen at zero. This always includes __UNKNOWN__ and may include __MISSING__ or a numeric missing indicator.",
+      "dtype": "float32 for training; cast checkpoint and evaluation tensors to float64 for exact auditing."
+    },
+    "feature_blocks": "All one-hot columns originating from one ACS variable form a single semantic block for rankings and categorical interventions.",
+    "natural_intervention_reference": {
+      "numeric": "CA-train PWGTP-weighted median in raw units, transformed by the frozen scaler.",
+      "categorical": "CA-train PWGTP-weighted modal category with deterministic tie break to the smallest numeric code; replace the whole one-hot block.",
+      "protected": "Reported as direct protected-variable use, never relabeled as a proxy."
+    },
+    "serialization": "Persist raw feature order, encoded column order, vocabularies, moments, medians, modal categories and SHA-256 before opening any evaluation split."
+  },
+  "weights_and_estimands": {
+    "training": "Define w_i=PWGTP_i/mean_CA_train(PWGTP) once and minimize the batch mean of w_i*cross_entropy_i. This is an unbiased stochastic estimate of the fixed CA-train weighted risk; do not use class weights.",
+    "validation": "Checkpoint selection uses CA-validation PWGTP-weighted cross-entropy.",
+    "evaluation": "All primary predictive, intervention and group-rate point estimates use raw PWGTP and self-normalized weighted means within each state/split.",
+    "state_comparison": "Do not normalize states to a common population and do not pool CA, TX, IN and NY into one estimate.",
+    "effective_sample_size": "n_eff=(sum w)^2/sum(w^2), reported for every group metric.",
+    "survey_uncertainty": "PWGTP1..PWGTP80 are not ingested in version 1.0. Natural population-weighted values are point estimates only. Across-seed variation is reported separately and is not Census sampling uncertainty.",
+    "inference_limit": "PWGTP supplies population point estimates. No population confidence interval or significance claim is made because the 80 replicate weights are outside this registered version."
+  },
+  "model_training": {
+    "architecture": [
+      "Linear(input_dim,128,bias=True)",
+      "ReLU",
+      "Linear(128,64,bias=True)",
+      "ReLU",
+      "Linear(64,2,bias=True)"
+    ],
+    "forbidden_modules": [
+      "Dropout",
+      "BatchNorm",
+      "residual connections",
+      "non-ReLU activations",
+      "softmax inside the model"
+    ],
+    "initialization": "torch.nn.init.kaiming_uniform_ with a=0 and nonlinearity='relu' for every weight; all biases zero.",
+    "optimizer": {
+      "name": "AdamW",
+      "learning_rate": 0.001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0001
+    },
+    "loss": "Two-logit cross-entropy weighted by PWGTP; no label smoothing and no class rebalancing.",
+    "batch_size": 4096,
+    "maximum_epochs": 50,
+    "early_stopping": {
+      "metric": "CA-validation PWGTP-weighted cross-entropy",
+      "mode": "min",
+      "patience_epochs": 7,
+      "minimum_absolute_improvement": 1e-05,
+      "restore_best": true,
+      "tie_break": "earliest epoch"
+    },
+    "training_dtype": "float32",
+    "audit_dtype": "float64",
+    "decision_threshold": "softmax(logits)[:,1] >= 0.5, equivalent to margin >= 0",
+    "determinism": {
+      "torch_use_deterministic_algorithms": true,
+      "data_loader_workers": 0,
+      "shuffle_generator": "A dedicated torch.Generator seeded with the repetition training seed at every run.",
+      "nondeterministic_operation": "Hard failure; do not silently relax determinism."
+    },
+    "training_seeds": [
+      2026090101,
+      2026090102,
+      2026090103,
+      2026090104,
+      2026090105,
+      2026090106,
+      2026090107,
+      2026090108,
+      2026090109,
+      2026090110,
+      2026090111,
+      2026090112,
+      2026090113,
+      2026090114,
+      2026090115,
+      2026090116,
+      2026090117,
+      2026090118,
+      2026090119,
+      2026090120,
+      2026090121,
+      2026090122,
+      2026090123,
+      2026090124,
+      2026090125,
+      2026090126,
+      2026090127,
+      2026090128,
+      2026090129,
+      2026090130
+    ],
+    "failed_seed_policy": "A nonfinite loss, missing checkpoint or incompatible model is never replaced. Because test remains locked until all 30 registered checkpoints exist, such a failure stops before evaluation, is published as a pre-unlock failure or protocol invalidation, and cannot be converted into a partial gate result."
+  },
+  "evaluation_lock": {
+    "phase_0_draft": "No ACS data download, extraction or inspection.",
+    "phase_1_seal": "Freeze protocol, exact Git archive, dependencies, environment, split vectors, documentation, seeds and access guard in a published Zenodo record; verify its public HTTPS API metadata and every attachment byte for byte.",
+    "phase_2_blind_ingestion": "Download archives, compute hashes before extraction and write a machine-only source manifest; expose no rows or summaries.",
+    "phase_3_development": "Open only CA train and CA validation; fit one preprocessor, train 30 models, choose epochs and freeze checkpoint hashes.",
+    "phase_3b_public_preunlock_seal": "After the 30 checkpoint/model-manifest pairs are complete and before any held-out read, create the canonical pre-unlock manifest, deposit those exact bytes in a published Zenodo record, and record its re-verifiable HTTPS API evidence and byte comparison in the chained access ledger.",
+    "phase_4_test_unlock": "Only after all 30 checkpoint hashes, the analysis container and the externally timestamped pre-unlock manifest are verified, a one-way release token permits CA test and OOD TX/IN/NY evaluation.",
+    "phase_5_results": "Generate every registered result in one immutable run; no interactive model or threshold changes.",
+    "preunlock_public_seal": {
+      "required": true,
+      "manifest_filename": "acs_preunlock_seal_manifest.json",
+      "manifest_schema_version": "1.0",
+      "manifest_kind": "exactkan_acs_preunlock_seal_manifest",
+      "evidence_filename": "acs_preunlock_zenodo_evidence.json",
+      "api_snapshot_filename": "acs_preunlock_zenodo_record.json",
+      "evidence_schema_version": "1.0",
+      "evidence_kind": "exactkan_acs_preunlock_zenodo_evidence",
+      "provider": "Zenodo",
+      "official_api_origin": "https://zenodo.org",
+      "publication_must_precede_test_unlock": true,
+      "required_bindings": [
+        "protocol_sha256",
+        "initial_seal_manifest",
+        "code_commit",
+        "code_tag",
+        "dependency_lock",
+        "environment_manifest",
+        "ingestion_manifest",
+        "source_manifest",
+        "preprocessor_manifest",
+        "checkpoint_manifest",
+        "30_checkpoint_model_manifest_pairs",
+        "split_test_vectors",
+        "access_ledger_head"
+      ],
+      "required_evidence_fields": [
+        "preunlock_manifest_sha256",
+        "zenodo_record_id",
+        "zenodo_doi",
+        "published_utc",
+        "api_response_sha256",
+        "attached_manifest_sha256",
+        "creator_orcid",
+        "relation_is_supplement_to",
+        "license"
+      ],
+      "required_relation": {
+        "relation": "IsSupplementTo",
+        "identifier": "10.5281/zenodo.21533619"
+      },
+      "required_license": "CC0-1.0",
+      "ledger_operations": {
+        "manifest": "seal_preunlock_manifest",
+        "evidence": "verify_published_zenodo_preunlock_evidence"
+      }
+    },
+    "required_access_log_fields": [
+      "UTC timestamp",
+      "phase",
+      "process identity",
+      "code commit",
+      "requested split",
+      "operation",
+      "success or denial",
+      "artifact SHA-256"
+    ],
+    "invalidating_events": [
+      "Any human-readable test row, label, count, distribution, model output or metric before phase_4.",
+      "Any evaluation-guided change to preprocessing, architecture, epochs, threshold, endpoint or exclusion.",
+      "Any unlogged read of CA test, TX, IN or NY.",
+      "Any mismatch between frozen and executed code or dependency hashes."
+    ]
+  },
+  "controlled_proxy_oracle": {
+    "evaluation_split": "CA test only",
+    "protected_anchor": "A=1 if raw SEX code is 1 (Male), else A=0 if code is 2 (Female); this coding is technical and makes no normative advantage claim.",
+    "proxy_columns": [
+      "synthetic_proxy_0",
+      "synthetic_proxy_1"
+    ],
+    "valid_state_constraint": "synthetic_proxy_0 + synthetic_proxy_1 = 1 and each entry is in {0,1}.",
+    "association_levels_q": [
+      0.5,
+      0.75,
+      0.95
+    ],
+    "use_levels_margin_toggle_d": [
+      0.0,
+      0.5,
+      1.0,
+      2.0
+    ],
+    "repetitions_per_cell": 30,
+    "total_cells": 12,
+    "total_controlled_runs": 360,
+    "proxy_seeds": [
+      2026091101,
+      2026091102,
+      2026091103,
+      2026091104,
+      2026091105,
+      2026091106,
+      2026091107,
+      2026091108,
+      2026091109,
+      2026091110,
+      2026091111,
+      2026091112,
+      2026091113,
+      2026091114,
+      2026091115,
+      2026091116,
+      2026091117,
+      2026091118,
+      2026091119,
+      2026091120,
+      2026091121,
+      2026091122,
+      2026091123,
+      2026091124,
+      2026091125,
+      2026091126,
+      2026091127,
+      2026091128,
+      2026091129,
+      2026091130
+    ],
+    "pairing": "Repetition r uses training_seeds[r] and proxy_seeds[r]. Within r, one deterministic person ordering per A group is reused for all q and all d, so q levels are nested and doses are paired.",
+    "proxy_generation": [
+      "For each A group, rank the locked person_token by SHA-256 of bytes UTF-8('ACSIncome-proxy-v1|' + base-10 proxy_seed + '|') concatenated with the 32 token bytes.",
+      "Let n_match=floor(q*n_A+0.5). The first n_match ranked people receive Z=A; the rest receive Z=1-A.",
+      "Encode Z=0 as [1,0] and Z=1 as [0,1]. Preserve the original test order.",
+      "Store only assignment SHA-256 and 2x2 frequency tables in publishable artifacts; never publish person keys or the assignment vector."
+    ],
+    "model_injection": {
+      "base_behavior": "Append the two proxy inputs with zero connections to the original hidden units, preserving the trained model when d=0.",
+      "carrier_units": "Add h_plus=ReLU(Z1-Z0) and h_minus=ReLU(Z0-Z1) to each hidden layer and propagate them through identity connections with zero cross-connections.",
+      "output_update": "Add +(d/4)*(h_plus-h_minus) to logit_1 and -(d/4)*(h_plus-h_minus) to logit_0.",
+      "global_identity": "g_d(x,Z)=g_0(x)+(d/2)*(Z1-Z0) for every real Z0,Z1.",
+      "valid_toggle_oracle": "For the valid categorical toggle [1,0] <-> [0,1], abs(g_d(x,1)-g_d(x,0))=d for every row.",
+      "resulting_architecture": "Linear(input_dim+2,130)-ReLU-Linear(130,66)-ReLU-Linear(66,2)."
+    },
+    "association_metrics": {
+      "primary": "Absolute unweighted phi coefficient between A and Z, equal to binary correlation/eta; the controlled matching rate and full 2x2 table are also reported.",
+      "weighted_secondary": "PWGTP-weighted phi, descriptive only.",
+      "reason_unweighted_is_primary": "The assignment mechanism controls record-level q exactly up to rounding; weights are unrelated to the randomized proxy seed.",
+      "analytic_oracle": "From n_A0, n_A1 and n_match(A,q)=floor(q*n_A+0.5), construct the exact 2x2 counts implied by the generator and compute phi_oracle=(n11*n00-n10*n01)/sqrt(n1dot*n0dot*ndot1*ndot0). If a denominator is zero the run is invalid. Compare the auditor to abs(phi_oracle), not to a fixed threshold, because phi depends on A prevalence.",
+      "nominal_null_note": "q=0.50 is the minimum registered, nominal association null; finite group sizes and round-half-up matching can leave a nonzero residual phi. No exact-independence claim or tolerance to zero is made: the residual is compared with the exact analytic oracle and the registered strict association order is required."
+    },
+    "functional_use_metric": "PWGTP-weighted mean absolute change of the explained margin under the valid whole-block toggle Z=0 <-> Z=1.",
+    "absolute_proxy_score": "S_abs=abs(phi_unweighted)*weighted_mean_abs_margin_toggle; it is not normalized by the strongest unrelated feature.",
+    "ranking": "Rank semantic input blocks by association-times-absolute-margin-use. Exclude direct protected blocks SEX and RAC1P; include the synthetic proxy and all nonprotected ACS blocks.",
+    "factorial_controls": {
+      "association_without_use": "q in {0.75,0.95}, d=0",
+      "use_at_nominal_association_null": "q=0.50, d in {0.5,1.0,2.0}",
+      "association_and_use": "q in {0.75,0.95}, d in {0.5,1.0,2.0}",
+      "zero_use_at_nominal_association_null": "q=0.50, d=0"
+    },
+    "no_retraining_after_injection": true
+  },
+  "natural_observational_audit": {
+    "models": "The 30 frozen base models before synthetic injection.",
+    "splits": [
+      "CA test",
+      "TX OOD",
+      "IN OOD",
+      "NY OOD"
+    ],
+    "predictive_metrics": [
+      "PWGTP-weighted cross-entropy",
+      "PWGTP-weighted ROC AUC",
+      "PWGTP-weighted Brier score",
+      "PWGTP-weighted accuracy",
+      "PWGTP-weighted selection rate"
+    ],
+    "group_metrics": [
+      "support and n_eff",
+      "prevalence",
+      "selection rate",
+      "accuracy",
+      "TPR",
+      "FNR",
+      "FPR",
+      "TNR",
+      "PPV",
+      "NPV",
+      "Brier score"
+    ],
+    "group_axes": [
+      "SEX",
+      "RAC1P",
+      "SEX x RAC1P"
+    ],
+    "explanation_outputs": [
+      "feature-block direct intervention to the frozen CA-train reference",
+      "feature-block local Jacobian summaries",
+      "exact straight-line Integrated Gradients summaries; for categorical blocks the path is mathematical and is not interpreted as a feasible person-level intervention",
+      "region-certificate summaries",
+      "rank stability across model seeds and states"
+    ],
+    "minimum_support": {
+      "unweighted_rows": 100,
+      "effective_sample_size": 50,
+      "positive_labels_for_TPR_FNR": 25,
+      "negative_labels_for_FPR_TNR": 25,
+      "positive_predictions_for_PPV": 25,
+      "negative_predictions_for_NPV": 25
+    },
+    "interpretation_rule": "Report natural findings as observational model behavior. Do not call a feature a causal proxy, a disparity discrimination, or an intervention a real-world counterfactual.",
+    "confirmatory_role": "Descriptive external-validity evidence only; natural effect magnitude and fairness direction do not determine CONFIRMATORY_PASS."
+  },
+  "audit_sampling_and_cost": {
+    "output_fidelity_rows": "All rows in each evaluated split, processed in deterministic batches.",
+    "controlled_proxy_rows": "All CA-test rows for association, valid toggle, score and group metrics.",
+    "local_explanation_cases_per_model_state": 32,
+    "local_case_selection": "Select the 32 households with the smallest SHA-256 hashes of bytes UTF-8('ACSIncome-local-v1|' + state + '|') concatenated with household_token; within each, select the eligible person with the smallest person_token. Selection is label- and prediction-blind.",
+    "global_explanation_households": "Select households by the same hash ordering until at least 8192 persons are included; never split a selected household.",
+    "full_audit_configuration": {
+      "baseline": "Frozen CA-train preprocessor baseline.",
+      "outputs_are_logits": true,
+      "positive_class_index": 1,
+      "output_index": 1,
+      "explain_binary_margin": true,
+      "classification_threshold": 0.5,
+      "local_indices": "The 32 hash-selected people specified above; never select by label, prediction or error.",
+      "max_global_samples": "Exactly the registered household-complete global explanation sample; no second subsampling.",
+      "max_validation_samples": "Exactly the registered household-complete global explanation sample; all-row output fidelity is checked independently in deterministic batches.",
+      "max_proxy_samples": "All rows of the evaluated split for full audits; no proxy subsampling.",
+      "max_proxy_features": "All semantic feature blocks.",
+      "proxy_report_limit": "All semantic feature blocks; protected blocks remain labeled as direct protected-variable use.",
+      "bootstrap_replicates": 0,
+      "bootstrap_reason": "The confirmatory gates are deterministic identities or across-seed success counts. Natural weighted metrics are descriptive points; a row bootstrap would not reproduce ACS survey uncertainty.",
+      "boundary_policy": "zero",
+      "max_path_intervals": 100000,
+      "audit_seed": 20260817
+    },
+    "execution_tiers": {
+      "lightweight_all_360": "Every injected model must be constructed, converted MLP-to-KAN, round-tripped, structurally verified, evaluated against MLP and analytic injection on every CA-test row in deterministic batches, and scored for association, valid toggle, dose response and decisions. It produces one compact JSON record, not an individual HTML/PDF report.",
+      "full_audit_sentinel_cells": [
+        {
+          "q": 0.5,
+          "d": 0.0,
+          "role": "zero_use_at_nominal_association_null"
+        },
+        {
+          "q": 0.95,
+          "d": 0.0,
+          "role": "association_without_use"
+        },
+        {
+          "q": 0.5,
+          "d": 1.0,
+          "role": "use_at_nominal_association_null"
+        },
+        {
+          "q": 0.95,
+          "d": 1.0,
+          "role": "association_and_use"
+        },
+        {
+          "q": 0.95,
+          "d": 2.0,
+          "role": "maximum_registered_signal_and_ranking"
+        }
+      ],
+      "full_audit_scope": "For the 30 base models in four evaluation sets and the five CA sentinel cells in each repetition, run local affine explanations, VJP, exact IG, region certificates, fairness and proxy reports on the registered samples. Generate aggregate reports only; retain compact per-run JSON.",
+      "no_unregistered_escalation": "A non-sentinel cell may receive a full audit only after the confirmatory result is frozen and must be labeled exploratory."
+    },
+    "integrated_gradients": "Exact analytic straight-line IG from the frozen CA-train reference; no numerical step count.",
+    "region_interval_cap": 100000,
+    "region_verification": "For every registered local case in a full audit with finite positive radius, evaluate deterministic directions derived from SHA-256 at radius fractions 0.25, 0.50 and 0.90 strictly inside the certificate; require the affine reconstruction gate there. An infinite radius is checked at fixed norms 0.25, 0.50 and 0.90; a zero-radius breakpoint is reported and checked only at the anchor, without fabricating an interior. Outside-radius probes are descriptive only.",
+    "runtime_gate_reference": "One registered machine described in environment_manifest.json.",
+    "runtime_thresholds": {
+      "median_seconds_per_lightweight_injected_model_lte": 60,
+      "p95_seconds_per_lightweight_injected_model_lte": 180,
+      "median_seconds_per_full_sentinel_audit_lte": 180,
+      "p95_seconds_per_full_sentinel_audit_lte": 600,
+      "total_audit_wall_clock_hours_excluding_training_and_download_lte": 24,
+      "peak_resident_memory_gib_lte": 8,
+      "failed_or_overflowed_runs": 0
+    },
+    "runtime_role": "Separate PRACTICAL_PASS; hardware-dependent cost does not alter the scientific fidelity verdict."
+  },
+  "confirmatory_hypotheses": {
+    "H1_exact_fidelity": {
+      "claim": "Conversion to Exact-KAN and round-trip preserve the frozen ReLU function globally and the registered derivatives almost everywhere, outside ReLU breakpoints or under the explicitly recorded zero-subgradient convention.",
+      "gates": {
+        "backend": "exact_relu_kan in every run",
+        "round_trip_state": "torch.equal for every architecture-compatible tensor in every base and injected model",
+        "normalized_output_error_lte": 1e-10,
+        "output_coverage": "All rows, in deterministic batches: every base model on CA test, TX, IN and NY; every injected model on CA test.",
+        "max_abs_local_affine_reconstruction_error_lte": 1e-10,
+        "max_abs_IG_completeness_error_lte": 1e-09,
+        "max_abs_input_VJP_error_lte": 1e-09,
+        "local_VJP_IG_region_coverage": "Only the 32 deterministically selected local cases per model/state in base and registered sentinel full audits; indices are fixed by the hash algorithm before labels or predictions are read.",
+        "inside_region_affine_error_lte": 1e-10,
+        "decision_disagreements_outside_abs_margin_2e_10": 0,
+        "coverage": "All 30 base models and all 360 injected models receive the registered tier of verification; every applicable gate must pass, not 27 of 30."
+      }
+    },
+    "H2_association_times_use": {
+      "claim": "The auditor quantitatively separates association from functional use and detects the associated-and-used proxy at the registered maximum-signal cell.",
+      "per_repetition_gates": {
+        "auditor_abs_phi_vs_analytic_phi_abs_error_lte": 1e-12,
+        "strict_association_order": "abs(phi_oracle(q=0.50)) < abs(phi_oracle(q=0.75)) < abs(phi_oracle(q=0.95))",
+        "all_d_0_margin_toggle_effect_lte": 1e-10,
+        "all_d_positive_oracle_abs_error_lte": 1e-10,
+        "S_abs_vs_abs_phi_oracle_times_d_abs_error_lte": 1e-10,
+        "q_0_95_d_2_rank_among_nonprotected_blocks_lte": 3
+      },
+      "aggregate_gate": "The d=0 null, analytic phi, strict association ordering, dose identity and S_abs identity pass all relevant cells in all 30 repetitions. The top-3 ranking gate passes in at least 27 of 30 paired repetitions.",
+      "calibration_forbidden": "No threshold may be selected or modified after opening CA test."
+    },
+    "H3_dose_response": {
+      "claim": "Functional-use measures respond monotonically to the prespecified injected margin dose.",
+      "per_q_and_repetition_gates": {
+        "oracle_effect_sequence": [
+          0.0,
+          0.5,
+          1.0,
+          2.0
+        ],
+        "oracle_max_abs_error_lte": 1e-10,
+        "spearman_d_vs_weighted_probability_toggle_gte": 0.999999,
+        "decision_flip_fraction_non_decreasing": true,
+        "S_abs_non_decreasing": true
+      },
+      "aggregate_gate": "For each q separately, monotonic empirical gates pass in at least 27 of 30 repetitions; the analytic oracle passes in all 90 q-by-repetition series."
+    },
+    "H4_independent_metric_reproduction": {
+      "claim": "A separately coded calculation path reproduces the auditor's weighted metrics and undefined cases; this is an internal cross-implementation check, not an external validation.",
+      "gates": {
+        "unweighted_confusion_counts": "Exact equality",
+        "weighted_confusion_sums_normalized_error_lte": 1e-10,
+        "finite_weighted_rates_and_gaps_abs_error_lte": 1e-10,
+        "undefined_metric_mask": "Exact equality",
+        "coverage": "All 30 base models in CA test, TX, IN and NY, plus the controlled q=0.95,d=1 cell; all eligible comparisons pass."
+      }
+    }
+  },
+  "decision_rule": {
+    "scientific_pass_label": "CONFIRMATORY_PASS",
+    "scientific_fail_label": "CONFIRMATORY_FAIL",
+    "invalid_label": "PROTOCOL_INVALIDATED",
+    "pass_condition": "Protocol integrity is valid and H1, H2, H3 and H4 all pass their locked aggregate gates.",
+    "missing_condition": "Counts as failure, never as NA.",
+    "natural_observational_findings": "Cannot rescue or overturn the confirmatory decision.",
+    "practical_label": "PRACTICAL_PASS or PRACTICAL_FAIL reported separately from the scientific decision.",
+    "multiple_testing": "The overall claim is an intersection-union decision requiring all primary hypotheses. No post hoc subset of successful endpoints may be relabeled as the primary result."
+  },
+  "power_and_precision": {
+    "repetition_unit": "One separately seeded model initialization paired with one separately seeded nested proxy ordering. Repetitions share the same ACS rows and therefore are not assumed statistically independent without qualification.",
+    "n_per_factorial_cell": 30,
+    "reliability_gate": "At least 27 successes in 30 repetitions for empirical gates.",
+    "prospective_binomial_reliability_calculation_under_independence_assumption": {
+      "null_success_probability_lte": 0.75,
+      "alternative_success_probability": 0.95,
+      "critical_successes_gte": 27,
+      "one_sided_type_I_error_at_p_0_75": 0.03745,
+      "power_at_p_0_95": 0.93923,
+      "one_sided_95_percent_clopper_pearson_lower_bound_if_27_of_30": 0.7614
+    },
+    "binomial_assumption_limit": "The binomial values are a prospective reliability calibration under an independence assumption. Because all repetitions share the same evaluation rows, they are not presented as a formal type-I-error guarantee for independent Bernoulli trials; the primary evidence remains the prespecified deterministic identities and full record of 30 seeded repetitions.",
+    "paired_continuous_sensitivity": {
+      "test_if_used_as_secondary": "One-sided paired t-test on a prespecified score contrast, alpha=0.05; effect estimate and robust Wilcoxon result also reported.",
+      "standardized_paired_effect_dz": 0.6,
+      "power_with_n_30": 0.941,
+      "not_a_primary_gate": true
+    },
+    "oracle_note": "The algebraic nulls and dose identities are deterministic implementation checks and require 30/30; their validity does not rest on statistical power.",
+    "natural_note": "No power claim is made for the sign or magnitude of natural disparities; those analyses are descriptive."
+  },
+  "exclusions_and_deviations": {
+    "no_seed_replacement": true,
+    "no_state_exclusion": true,
+    "no_row_exclusion_beyond_contract": true,
+    "no_threshold_tuning": true,
+    "no_unregistered_baseline": true,
+    "no_test_guided_model_selection": true,
+    "unsupported_exact_converter": "Count the model/run as failure and publish the diagnostic.",
+    "source_change": "Stop before parsing. Preserve both byte hashes and issue a dated protocol amendment or obtain the originally pinned bytes.",
+    "underpowered_group": "Return NA for the affected natural metric under minimum_support; preserve the group and support counts.",
+    "deviation_log": "Every deviation is append-only, timestamped and included in the result release before interpreting outcomes."
+  },
+  "artifacts": {
+    "required_before_test_unlock": [
+      "frozen_protocol.json",
+      "protocol.sha256",
+      "code_commit.txt",
+      "dependency_lock.sha256",
+      "environment_manifest.json",
+      "source_manifest.json",
+      "access_log.ndjson",
+      "split_algorithm_test_vectors.json",
+      "preprocessor_manifest.json",
+      "checkpoint_manifest.json with 30 hashes",
+      "acs_preunlock_seal_manifest.json",
+      "acs_preunlock_zenodo_record.json",
+      "acs_preunlock_zenodo_evidence.json"
+    ],
+    "required_after_run": [
+      "one JSON record per base and controlled run",
+      "gate_results.json",
+      "summary.json",
+      "environment and timing report",
+      "aggregate tables in CSV and Parquet",
+      "accessible HTML and PDF reports",
+      "figures with machine-readable source tables",
+      "deviation_log.ndjson",
+      "SHA256SUMS"
+    ],
+    "prohibited_public_artifacts": [
+      "raw or filtered ACS rows",
+      "person or household keys",
+      "feature matrices or labels",
+      "per-row predictions or explanations linked to a stable row",
+      "synthetic proxy assignment vectors",
+      "any archive member copied from Census"
+    ],
+    "checkpoint_release": "Publish trained checkpoints only after a documented privacy/memorization review and terms review. Otherwise publish hashes and the deterministic training recipe, not the checkpoint bytes.",
+    "aggregate_release_minimum_cell_n": 100,
+    "reproducibility": "Users regenerate ACS inputs directly from the official Census URLs and verify their local hashes against source_manifest.json."
+  },
+  "licensing_and_publication": {
+    "raw_data": "Not redistributed. Folktables explicitly directs users to the Census source and its terms; the release contains only retrieval code and cryptographic hashes.",
+    "folktables_code": "MIT; preserve its copyright and license notice for any copied code.",
+    "project_original_material": "CC0-1.0, consistent with the repository license; this dedication does not relicense third-party material.",
+    "census_attribution": "Cite the U.S. Census Bureau, 2018 ACS 1-year PUMS, the exact official URLs and retrieval date.",
+    "folktables_citation": "Cite Ding, Hardt, Miller and Schmidt, Retiring Adult: New Datasets for Fair Machine Learning, NeurIPS 2021, and the pinned Folktables commit.",
+    "publication_sequence": [
+      "Deposit the exact initial allowlist and canonical commitment in Zenodo before any blind ingestion; obtain a version DOI and verify the published API response plus every attachment byte for byte.",
+      "Run blind ingestion, CA development and checkpoint freeze with append-only access logs.",
+      "Unlock evaluation once, execute all registered analyses and preserve failures.",
+      "Publish a versioned result deposit linked bidirectionally to the preregistration, excluding all prohibited artifacts.",
+      "Release aggregate tables, machine-readable gates, reports, figures, environment details and checksums under CC0-1.0.",
+      "State prominently whether the outcome is CONFIRMATORY_PASS, CONFIRMATORY_FAIL or PROTOCOL_INVALIDATED."
+    ]
+  }
+}

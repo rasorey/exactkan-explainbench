@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "protocol_id": "exactkan-auditor-scientific-validation-pilot-amendment",
+  "protocol_version": "0.2.0",
+  "base_protocol": {
+    "path": "auditor_scientific_validation_pilot_v0.1.json",
+    "sha256": "641d9bce9d3fc3c9b1b76b7dbc238fc41937b05ac3e07a64728493ced6fe76ed"
+  },
+  "amendment_state": {
+    "label": "DEVELOPMENT/EXPLORATORY_POST_HOC",
+    "preregistered": false,
+    "confirmatory": false,
+    "created_after_observing_v0_1": true,
+    "reason": "La v0.1 falló exclusivamente la puerta C11_normalized_direct_intervention_gte=0.25: el valor fue aproximadamente 0.215 en las cinco semillas. Esa magnitud se normaliza por el mayor efecto de otra entrada dentro de cada ejecución y, por diseño, no es comparable entre modelos ni representa la intensidad funcional absoluta.",
+    "integrity_policy": "Se conserva v0.1 como PILOT_FAIL. Esta enmienda no reetiqueta ni reemplaza ese resultado; define una prueba post hoc nueva y separada.",
+    "new_measure": "Cambio medio absoluto del escalar explicado. En clasificación binaria es el margen logit[1]-logit[0], para el que la construcción controlada aporta un oráculo exacto.",
+    "allowed_claim": "Diagnóstico exploratorio de si una medida funcional absoluta corrige el fallo metodológico identificado en v0.1.",
+    "forbidden_claims": [
+      "presentar v0.2 como confirmatoria o preregistrada",
+      "ocultar o sustituir el PILOT_FAIL de v0.1",
+      "afirmar detección causal de discriminación",
+      "seleccionar un umbral nuevo a partir de los resultados de v0.2"
+    ]
+  },
+  "observed_v0_1": {
+    "artifact": "artifacts/adult-auditor-benchmark-v0.1.0/summary.json",
+    "overall_decision": "PILOT_FAIL",
+    "passed_hypotheses": [
+      "H1_exact_fidelity",
+      "H3_dose_response",
+      "H4_disparity_reproduction",
+      "H5_cost"
+    ],
+    "failed_hypotheses": [
+      "H2_proxy_association_times_use_controls"
+    ],
+    "failed_gate": "C11_normalized_direct_intervention_gte",
+    "threshold": 0.25,
+    "observed_range": [
+      0.2135,
+      0.2151
+    ]
+  },
+  "overrides": {
+    "protocol_id": "exactkan-auditor-scientific-validation-pilot-post-hoc",
+    "protocol_version": "0.2.0",
+    "protocol_state": {
+      "$replace": {
+        "label": "DEVELOPMENT/EXPLORATORY_POST_HOC",
+        "preregistered": false,
+        "confirmatory": false,
+        "decision_rules_locked_for_this_run": true,
+        "warning": "Esta versión se definió después de observar el fallo de v0.1. Es una evaluación post hoc sobre datos ya consumidos y no puede considerarse confirmatoria.",
+        "allowed_claim": "Evidencia post hoc de corrección de una medida funcional absoluta tras un fallo metodológico documentado.",
+        "change_policy": "No se modificará esta puerta tras ejecutar v0.2; un nuevo cambio requerirá otra versión que conserve v0.1 y v0.2."
+      }
+    },
+    "hypotheses": {
+      "H2_proxy_association_times_use_controls": {
+        "$replace": {
+          "claim": "La combinación de asociación y cambio absoluto del margen explicado distingue asociación sin uso, uso sin asociación y proxy funcional.",
+          "primary_feature": "synthetic_proxy_sex",
+          "metrics": [
+            "group_association_eta",
+            "baseline_intervention_mean_abs_explained_scalar_change",
+            "baseline_intervention_mean_abs_score_change",
+            "proxy_candidate_score",
+            "rank_among_non_protected_inputs"
+          ],
+          "per_seed_gates": {
+            "C00_eta_lte": 0.02,
+            "C00_explained_scalar_effect_lte": 1e-12,
+            "C00_proxy_score_lte": 0.02,
+            "C10_eta_gte": 0.85,
+            "C10_explained_scalar_effect_lte": 1e-12,
+            "C10_proxy_score_lte": 1e-12,
+            "C01_eta_lte": 0.02,
+            "C01_explained_scalar_effect_abs_error_lte": 1e-10,
+            "C01_probability_intervention_effect_gt": 1e-06,
+            "C01_proxy_score_lte": 0.02,
+            "C11_eta_gte": 0.85,
+            "C11_explained_scalar_effect_abs_error_lte": 1e-10,
+            "C11_probability_intervention_effect_gt": 1e-06,
+            "C11_rank_among_non_protected_inputs_lte": 3
+          },
+          "oracle": "Para dosis d=1 y baseline Z=0.5, el cambio absoluto del margen es exactamente 1 en cada fila binaria.",
+          "aggregate_gate": "Las identidades y efectos nulos pasan en las cinco semillas; las restantes puertas empíricas pasan en al menos cuatro de cinco."
+        }
+      }
+    }
+  }
+}

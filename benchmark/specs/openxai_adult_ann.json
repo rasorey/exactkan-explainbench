@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "source": {
+    "project": "OpenXAI",
+    "repository": "https://github.com/AI4LIFE-GROUP/OpenXAI",
+    "revision": "a18288620464250856b55234266a6d1dabb64656",
+    "revision_url": "https://github.com/AI4LIFE-GROUP/OpenXAI/tree/a18288620464250856b55234266a6d1dabb64656",
+    "code_license": "MIT",
+    "dataset_doi": "10.7910/DVN/HIBCFL",
+    "dataset_url": "https://doi.org/10.7910/DVN/HIBCFL",
+    "dataset_version": "3.0",
+    "dataset_publication_date": "2024-02-18T02:05:36Z",
+    "dataset_license": "CC0-1.0",
+    "upstream_dataset": {
+      "name": "UCI Adult",
+      "doi": "10.24432/C5XW20",
+      "url": "https://archive.ics.uci.edu/dataset/2/adult",
+      "license": "CC-BY-4.0"
+    },
+    "download_representation": "Dataverse archival TSV returned by the plain datafile endpoint used in the pinned OpenXAI loader",
+    "files": {
+      "checkpoint": {
+        "datafile_id": 8550958,
+        "filename": "ann_adult.pt",
+        "url": "https://dataverse.harvard.edu/api/access/datafile/8550958",
+        "size": 50231,
+        "sha256": "f54ddf9a3f6c6d3ddfd9c729f611bac4e985ab8c5d326b1ca83e5da296ed0f0d"
+      },
+      "train": {
+        "datafile_id": 8550940,
+        "filename": "adult-train.tab",
+        "url": "https://dataverse.harvard.edu/api/access/datafile/8550940",
+        "size": 1294463,
+        "sha256": "75eb535c162a4ea39fb327843837bc4d21bf35c57dd7aad01fa12b1666fecad7"
+      },
+      "test": {
+        "datafile_id": 8550933,
+        "filename": "adult-test.tab",
+        "url": "https://dataverse.harvard.edu/api/access/datafile/8550933",
+        "size": 323905,
+        "sha256": "538730662ec4ca2402491f95ca7ec3309bea4b1cfbb702f9c640e4e90dc8192e"
+      }
+    }
+  },
+  "model": {
+    "kind": "binary_relu_mlp",
+    "widths": [
+      13,
+      100,
+      100,
+      2
+    ],
+    "state_dict_prefix": "network.",
+    "checkpoint_dtype": "float32",
+    "converted_target": "binary_logit_margin",
+    "margin_definition": "z_1 - z_0",
+    "softmax_policy": "keep_outside_converted_network"
+  },
+  "schema": {
+    "target": "income",
+    "features": [
+      "age",
+      "fnlwgt",
+      "education-num",
+      "capital-gain",
+      "capital-loss",
+      "hours-per-week",
+      "sex_Male",
+      "workclass_Private",
+      "marital-status_Non-Married",
+      "occupation_Other",
+      "relationship_Non-Husband",
+      "race_White",
+      "native-country_US"
+    ],
+    "binary_features": [
+      "sex_Male",
+      "workclass_Private",
+      "marital-status_Non-Married",
+      "occupation_Other",
+      "relationship_Non-Husband",
+      "race_White",
+      "native-country_US"
+    ],
+    "sensitive_attributes": {
+      "sex_Male": "binary OpenXAI encoding; 1=Male and 0=not Male",
+      "race_White": "binary OpenXAI encoding; 1=White and 0=not White"
+    },
+    "limitations": [
+      "The transformed race field collapses the original Adult categories to White versus not White.",
+      "The transformed sex field is binary and does not represent identities outside the source encoding.",
+      "Adult is historical US census-derived data and is used as an algorithmic benchmark, not as evidence of present-day or causal discrimination."
+    ]
+  },
+  "preprocessing": {
+    "primary": "train_fitted_minmax",
+    "upstream_reproduction": "split_fitted_minmax",
+    "warning": "The pinned OpenXAI loader fits an independent scaler to each split. Primary evaluation instead fits on train and applies that transform to test; the upstream behavior is retained only as a named reproduction ablation."
+  },
+  "audit": {
+    "baseline": "training_split_featurewise_median_after_primary_scaling",
+    "protected_attributes": [
+      "sex_Male",
+      "race_White"
+    ],
+    "verification_dtype": "float64"
+  }
+}
