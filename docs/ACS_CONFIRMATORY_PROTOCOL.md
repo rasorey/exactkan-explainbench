@@ -2,6 +2,8 @@
 
 ## Estado: `FROZEN_PREREGISTERED` — versión `1.0.0`
 
+Etiqueta Git canónica del sello inicial: `acs-confirmatory-v1.0.0-preregistered`.
+
 Este documento describe el estudio prospectivo congelado. Su archivo normativo es
 [`benchmark/protocols/acs_income_confirmatory_v1.json`](../benchmark/protocols/acs_income_confirmatory_v1.json).
 La publicación y verificación del sello inicial de Zenodo debe completarse

@@ -1884,12 +1884,27 @@ def _verify_git_archive_snapshot_values(
             raise PreUnlockSealError(
                 f"{label} differs from the bytes in sealed code_commit"
             )
-    expected = git(
-        "archive",
-        "--format=tar.gz",
-        "--prefix=exactkan/",
-        commit,
+    archive = subprocess.run(
+        (
+            "git",
+            "-C",
+            str(repository),
+            "archive",
+            "--format=tar.gz",
+            "--prefix=exactkan/",
+            commit,
+        ),
+        check=False,
+        capture_output=True,
+        timeout=120,
     )
+    if archive.returncode != 0:
+        diagnostic = archive.stderr.decode("utf-8", errors="replace").strip()
+        raise PreUnlockSealError(
+            "cannot verify sealed Git source snapshot"
+            + (f": {diagnostic}" if diagnostic else "")
+        )
+    expected = archive.stdout
     if len(expected) > _DEPENDENCY_LOCK_MAX_BYTES:
         raise PreUnlockSealError("sealed source snapshot exceeds its size limit")
     observed = _regular_file(

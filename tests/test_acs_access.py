@@ -1287,6 +1287,63 @@ def test_initial_commitment_rejects_untracked_unsealed_file(
             protocol_documentation_path=tmp_path / "ACS_CONFIRMATORY_PROTOCOL.md",
         )
 
+
+def test_git_snapshot_covers_repository_root_when_protocol_is_nested(
+    tmp_path: Path,
+) -> None:
+    repository = tmp_path / "repository"
+    protocol = repository / "benchmark/protocols/acs_income_confirmatory_v1.json"
+    source = repository / "src/exact_kan/sentinel.py"
+    protocol.parent.mkdir(parents=True)
+    source.parent.mkdir(parents=True)
+    protocol.write_text("{}\n", encoding="utf-8")
+    source.write_text("SENTINEL = 'must be archived'\n", encoding="utf-8")
+    subprocess.run(("git", "init", "-q", str(repository)), check=True)
+    subprocess.run(
+        ("git", "-C", str(repository), "config", "user.email", "test@example.invalid"),
+        check=True,
+    )
+    subprocess.run(
+        ("git", "-C", str(repository), "config", "user.name", "Synthetic Test"),
+        check=True,
+    )
+    subprocess.run(("git", "-C", str(repository), "add", "."), check=True)
+    subprocess.run(
+        ("git", "-C", str(repository), "commit", "-q", "-m", "nested protocol"),
+        check=True,
+    )
+    commit = subprocess.run(
+        ("git", "-C", str(repository), "rev-parse", "HEAD"),
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+    tag = "nested-protocol-snapshot-v1"
+    subprocess.run(("git", "-C", str(repository), "tag", tag), check=True)
+    snapshot = tmp_path / "exactkan_source_snapshot.tar.gz"
+    subprocess.run(
+        (
+            "git",
+            "-C",
+            str(repository),
+            "archive",
+            "--format=tar.gz",
+            "--prefix=exactkan/",
+            "-o",
+            str(snapshot),
+            commit,
+        ),
+        check=True,
+    )
+
+    preunlock._verify_git_archive_snapshot_values(
+        protocol,
+        snapshot,
+        code_commit=commit,
+        code_tag=tag,
+    )
+
+
 def test_download_streams_twice_and_requires_identical_sha256(
     tmp_path: Path,
 ) -> None:
