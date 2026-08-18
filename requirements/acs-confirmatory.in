@@ -1,0 +1,14 @@
+# Runtime and release dependencies for the registered ACSIncome experiment.
+# The frozen lock is generated on the registered macOS arm64 machine.
+numpy==2.3.5
+torch==2.10.0
+matplotlib==3.10.8
+pandas==2.3.3
+pyarrow==21.0.0
+reportlab==4.5.0
+pypdf==6.7.5
+
+# Validation tools are locked because their successful execution is a
+# prerequisite of the public seal.
+pytest==8.4.2
+ruff==0.12.0

@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "source": {
+    "project": "OpenXAI",
+    "repository": "https://github.com/AI4LIFE-GROUP/OpenXAI",
+    "revision": "a18288620464250856b55234266a6d1dabb64656",
+    "revision_url": "https://github.com/AI4LIFE-GROUP/OpenXAI/tree/a18288620464250856b55234266a6d1dabb64656",
+    "code_license": "MIT",
+    "dataset_doi": "10.7910/DVN/HIBCFL",
+    "dataset_url": "https://doi.org/10.7910/DVN/HIBCFL",
+    "dataset_version": "3.0",
+    "dataset_publication_date": "2024-02-18T02:05:36Z",
+    "dataset_license": "CC0-1.0",
+    "download_representation": "Dataverse archival TSV returned by the plain datafile endpoint used in the pinned OpenXAI loader; parsed float64 values are identical to format=original CSV",
+    "files": {
+      "checkpoint": {
+        "datafile_id": 8550957,
+        "filename": "ann_gaussian.pt",
+        "url": "https://dataverse.harvard.edu/api/access/datafile/8550957",
+        "size": 53047,
+        "sha256": "4d533e709374e75215186b9048caf03ad94f2e68d0924542d86045e0a445ee0a"
+      },
+      "train": {
+        "datafile_id": 8550929,
+        "filename": "gaussian-train.tab",
+        "url": "https://dataverse.harvard.edu/api/access/datafile/8550929",
+        "size": 1482157,
+        "sha256": "92c1f5674b6dbe6e485bdc3c129e52b7d2db1e10a32997c8eddbefe8eb057fea"
+      },
+      "test": {
+        "datafile_id": 8550941,
+        "filename": "gaussian-test.tab",
+        "url": "https://dataverse.harvard.edu/api/access/datafile/8550941",
+        "size": 494125,
+        "sha256": "64dcf5fa9e498631208ed386e0c8a1806da85cb4a87a340eb00a0d073d84d92d"
+      }
+    }
+  },
+  "model": {
+    "kind": "binary_relu_mlp",
+    "widths": [
+      20,
+      100,
+      100,
+      2
+    ],
+    "state_dict_prefix": "network.",
+    "checkpoint_dtype": "float32",
+    "converted_target": "binary_logit_margin",
+    "margin_definition": "z_1 - z_0",
+    "softmax_policy": "keep_outside_converted_network"
+  },
+  "preprocessing": {
+    "primary": "train_fitted_minmax",
+    "upstream_reproduction": "split_fitted_minmax",
+    "warning": "The pinned OpenXAI loader fits an independent scaler to each split. Primary evaluation instead fits on train and applies that transform to test; the upstream behavior is retained as a named ablation."
+  },
+  "ground_truth": {
+    "method": "deterministic_generator_reconstruction",
+    "parameter_status": "inferred_from_the_pinned_generator_and_validated_empirically_not_published_as_upstream_row_metadata",
+    "validation": "all downloaded feature rows and labels",
+    "parameters": {
+      "samples_per_cluster": 500,
+      "dimensions": 20,
+      "clusters": 10,
+      "distance_to_center": 5.0,
+      "test_fraction": 0.25,
+      "upper_weight": 1.0,
+      "lower_weight": -1.0,
+      "seed": 567,
+      "sparsity": 0.5,
+      "covariance": "identity"
+    }
+  },
+  "pilot": {
+    "baseline": "calibration_hash_partition_mean_after_train_fitted_primary_scaling",
+    "feature_agreement_k": 5,
+    "region_norms": [
+      "l1",
+      "l2",
+      "linf"
+    ],
+    "verification_dtype": "float64",
+    "batch_size": 128
+  }
+}

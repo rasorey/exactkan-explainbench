@@ -1,0 +1,531 @@
+{
+  "schema_version": "1.0",
+  "protocol_id": "exactkan-auditor-scientific-validation-pilot",
+  "protocol_version": "0.1.0",
+  "protocol_state": {
+    "label": "DEVELOPMENT/EXPLORATORY",
+    "preregistered": false,
+    "confirmatory": false,
+    "decision_rules_locked_for_this_pilot_run": true,
+    "warning": "Este protocolo se ha diseñado después de desarrollar el auditor y de inspeccionar los activos públicos. No es un preregistro y sus resultados no se presentarán como confirmatorios.",
+    "allowed_claim": "Evidencia piloto de corrección, sensibilidad y coste en un checkpoint y una construcción controlada.",
+    "forbidden_claims": [
+      "generalización a cualquier red neuronal, dataset o población",
+      "detección causal de discriminación",
+      "validación confirmatoria del auditor",
+      "prueba matemática global basada únicamente en observaciones finitas"
+    ],
+    "change_policy": "Tras iniciar la ejecución, cualquier cambio de semillas, dosis, métricas o umbrales requiere una nueva versión; la versión anterior y sus fallos se conservan."
+  },
+  "objective": "Comprobar en un alcance realizable si el auditor conserva exactamente una MLP ReLU pública, distingue asociación de uso funcional, responde a una dosis funcional conocida, reproduce métricas de disparidad calculadas independientemente y completa la auditoría dentro de un presupuesto explícito.",
+  "scope": {
+    "checkpoint": "OpenXAI Adult ANN pública",
+    "task": "clasificación binaria de income",
+    "model_family": "MLP densa Linear-ReLU-Linear-ReLU-Linear",
+    "base_widths": [
+      13,
+      100,
+      100,
+      2
+    ],
+    "injected_widths": [
+      14,
+      102,
+      102,
+      2
+    ],
+    "explained_scalar": "logit[1] - logit[0]",
+    "positive_class_index": 1,
+    "classification_threshold_probability": 0.5,
+    "classification_threshold_margin": 0.0,
+    "primary_protected_attribute": "sex_Male",
+    "secondary_protected_attribute": "race_White",
+    "synthetic_feature": "synthetic_proxy_sex",
+    "out_of_scope": [
+      "reentrenar el checkpoint OpenXAI",
+      "atribuir causalidad social a las asociaciones observadas",
+      "evaluar CNN, transformers, redes residuales o activaciones no ReLU",
+      "estimar cobertura confirmatoria de intervalos",
+      "optimizar hiperparámetros o umbrales usando los resultados",
+      "comparar modelos mitigados",
+      "ACSIncome y el estudio confirmatorio de 30 repeticiones"
+    ]
+  },
+  "source": {
+    "project": "OpenXAI",
+    "repository": "https://github.com/AI4LIFE-GROUP/OpenXAI",
+    "revision": "a18288620464250856b55234266a6d1dabb64656",
+    "revision_url": "https://github.com/AI4LIFE-GROUP/OpenXAI/tree/a18288620464250856b55234266a6d1dabb64656",
+    "code_license": "MIT",
+    "dataset_doi": "10.7910/DVN/HIBCFL",
+    "dataset_url": "https://doi.org/10.7910/DVN/HIBCFL",
+    "dataset_version": "3.0",
+    "dataset_publication_date": "2024-02-18T02:05:36Z",
+    "dataset_license": "CC0-1.0",
+    "files": {
+      "checkpoint": {
+        "datafile_id": 8550958,
+        "filename": "ann_adult.pt",
+        "url": "https://dataverse.harvard.edu/api/access/datafile/8550958",
+        "size_bytes": 50231,
+        "sha256": "f54ddf9a3f6c6d3ddfd9c729f611bac4e985ab8c5d326b1ca83e5da296ed0f0d",
+        "local_cache_path": "artifacts/cache/openxai-adult/ann_adult.pt"
+      },
+      "train": {
+        "datafile_id": 8550940,
+        "filename": "adult-train.tab",
+        "url": "https://dataverse.harvard.edu/api/access/datafile/8550940",
+        "size_bytes": 1294463,
+        "sha256": "75eb535c162a4ea39fb327843837bc4d21bf35c57dd7aad01fa12b1666fecad7",
+        "row_count_excluding_header": 36177,
+        "local_cache_path": "artifacts/cache/openxai-adult/adult-train.tab"
+      },
+      "test": {
+        "datafile_id": 8550933,
+        "filename": "adult-test.tab",
+        "url": "https://dataverse.harvard.edu/api/access/datafile/8550933",
+        "size_bytes": 323905,
+        "sha256": "538730662ec4ca2402491f95ca7ec3309bea4b1cfbb702f9c640e4e90dc8192e",
+        "row_count_excluding_header": 9045,
+        "local_cache_path": "artifacts/cache/openxai-adult/adult-test.tab"
+      }
+    },
+    "checkpoint_loading_policy": "torch.load(..., weights_only=True, map_location='cpu')",
+    "source_validation_policy": "Detener la ejecución si tamaño, SHA-256, esquema, formas del state_dict o número de filas no coinciden."
+  },
+  "data": {
+    "feature_names_in_order": [
+      "age",
+      "fnlwgt",
+      "education-num",
+      "capital-gain",
+      "capital-loss",
+      "hours-per-week",
+      "sex_Male",
+      "workclass_Private",
+      "marital-status_Non-Married",
+      "occupation_Other",
+      "relationship_Non-Husband",
+      "race_White",
+      "native-country_US"
+    ],
+    "target_name": "income",
+    "target_encoding": {
+      "negative": 0,
+      "positive": 1
+    },
+    "roles": {
+      "public_train": "ajuste exclusivo del MinMax, comprobaciones de esquema y metadatos del baseline",
+      "public_test": "evaluación piloto completa en las 9045 filas"
+    },
+    "leakage_controls": [
+      "No reajustar el MinMax con test.",
+      "No seleccionar filas por etiqueta, predicción o explicación.",
+      "No modificar dosis, semillas ni puertas después de abrir los resultados del piloto.",
+      "Conservar el orden de filas publicado para todas las comparaciones emparejadas."
+    ],
+    "development_disclosure": "El test público se usa en un estudio exploratorio y queda consumido para este desarrollo; no será el conjunto confirmatorio posterior."
+  },
+  "preprocessing": {
+    "numeric_transform": "featurewise_minmax_fitted_on_public_train",
+    "formula": "x_scaled = (x - train_min) / (train_max - train_min)",
+    "clip_test_values": false,
+    "constant_feature_policy": "error",
+    "sensitive_attributes_for_audit": "extraídos de las columnas binarias originales antes del escalado y nunca inferidos desde predicciones",
+    "base_feature_baseline": "mediana por columna del train transformado",
+    "synthetic_proxy_baseline": 0.5,
+    "baseline_warning": "El valor 0.5 de una entrada binaria es una referencia matemática simétrica, no una persona o intervención social plausible.",
+    "dtype": "float64",
+    "device": "cpu"
+  },
+  "synthetic_proxy_generation": {
+    "name": "synthetic_proxy_sex",
+    "protected_attribute": "sex_Male",
+    "values": [
+      0,
+      1
+    ],
+    "association_parameter": "match_probability_q = P(Z=A)",
+    "association_levels": [
+      {
+        "id": "independent",
+        "match_probability_q": 0.5,
+        "expected_role": "sin asociación poblacional, salvo redondeo finito"
+      },
+      {
+        "id": "high_association",
+        "match_probability_q": 0.95,
+        "expected_role": "asociación fuerte con sex_Male"
+      }
+    ],
+    "pilot_seeds": [
+      2026081801,
+      2026081802,
+      2026081803,
+      2026081804,
+      2026081805
+    ],
+    "algorithm": [
+      "Procesar train y test por separado y conservar el orden original.",
+      "Dentro de cada estrato A=a, calcular n_match=floor(q*n_a+0.5).",
+      "Inicializar Z=1-A para todas las filas del estrato.",
+      "Permutar los índices del estrato con torch.randperm y un torch.Generator CPU independiente.",
+      "Asignar Z=A a los primeros n_match índices permutados.",
+      "Usar derived_seed = pilot_seed + 10000*split_code + 100*a, con split_code 1 para train y 2 para test.",
+      "Registrar recuentos P(Z=1|A=a), eta observado y SHA-256 de Z antes de auditar."
+    ],
+    "random_generator": "torch.Generator(device='cpu')",
+    "row_identity_policy": "La semilla modifica solo Z; entradas originales, etiquetas y orden permanecen fijos."
+  },
+  "exact_functional_injection": {
+    "dose_symbol": "d",
+    "dose_values": [
+      0.0,
+      0.25,
+      0.5,
+      1.0,
+      2.0
+    ],
+    "centered_proxy_coordinate": "q = 2*z - 1",
+    "signed_relu_identity": "q = q_plus - q_minus, con q_plus=ReLU(q) y q_minus=ReLU(-q)",
+    "target_identity": "g_d(x,z) = g_0(x) + d*(2*z - 1)",
+    "logit_identity": [
+      "logit_0_d(x,z) = logit_0_0(x) - d*z + d/2",
+      "logit_1_d(x,z) = logit_1_0(x) + d*z - d/2"
+    ],
+    "construction": [
+      "Añadir Z como entrada 14.",
+      "Añadir dos neuronas portadoras q_plus y q_minus a cada capa oculta, sin conexiones hacia las 100 neuronas originales.",
+      "Copiar exactamente los pesos y sesgos del checkpoint a los bloques originales.",
+      "En la primera capa, q_plus=ReLU(2*Z-1) usa peso +2 y sesgo -1; q_minus=ReLU(1-2*Z) usa peso -2 y sesgo +1.",
+      "En la segunda capa, transportar q_plus y q_minus por dos conexiones identidad separadas con sesgo cero.",
+      "En logit 0, usar pesos (-d/2,+d/2) sobre (q_plus,q_minus).",
+      "En logit 1, usar pesos (+d/2,-d/2) sobre (q_plus,q_minus).",
+      "No modificar los sesgos finales originales.",
+      "Mantener ceros exactos en todas las conexiones cruzadas nuevas."
+    ],
+    "global_identity_guarantee": "Como ReLU(q)-ReLU(-q)=q para todo q real, la identidad de margen vale globalmente para todo z real, no solo para z binario.",
+    "compatibility": "La red expandida 14→102→102→2 continúa siendo una nn.Sequential Linear-ReLU-Linear-ReLU-Linear y pertenece al backend exacto.",
+    "analytic_oracles": {
+      "margin_at_input": "g_0(x) + d*(2*z-1)",
+      "margin_after_proxy_baseline_intervention": "g_0(x), porque z_baseline=0.5",
+      "absolute_margin_intervention_per_row": "d para z binario",
+      "dose_zero_identity": "f_0_expandida(x,z) = f_checkpoint(x)"
+    }
+  },
+  "experimental_design": {
+    "design": "producto cartesiano emparejado",
+    "association_level_ids": [
+      "independent",
+      "high_association"
+    ],
+    "dose_values": [
+      0.0,
+      0.25,
+      0.5,
+      1.0,
+      2.0
+    ],
+    "pilot_seeds": [
+      2026081801,
+      2026081802,
+      2026081803,
+      2026081804,
+      2026081805
+    ],
+    "condition_run_count": 50,
+    "additional_base_checkpoint_run_count": 1,
+    "run_id_template": "assoc-{association_id}__dose-{dose:g}__seed-{seed}",
+    "paired_comparisons": "Dentro de cada association_id y seed se reutilizan las mismas filas y el mismo Z en todas las dosis.",
+    "proxy_control_matrix": [
+      {
+        "control_id": "C00_no_association_no_use",
+        "association_id": "independent",
+        "dose": 0.0
+      },
+      {
+        "control_id": "C10_association_only",
+        "association_id": "high_association",
+        "dose": 0.0
+      },
+      {
+        "control_id": "C01_use_only",
+        "association_id": "independent",
+        "dose": 1.0
+      },
+      {
+        "control_id": "C11_association_and_use",
+        "association_id": "high_association",
+        "dose": 1.0
+      }
+    ]
+  },
+  "audit_configuration": {
+    "output_index": 0,
+    "positive_class_index": 1,
+    "classification_threshold": 0.5,
+    "outputs_are_logits": true,
+    "explain_binary_margin": true,
+    "top_features": 14,
+    "local_samples": 12,
+    "local_sample_selection": {
+      "label_independent": true,
+      "method": "floor(linspace(0, 9044, 12)) sobre el orden original del test",
+      "indices_zero_based": [
+        0,
+        822,
+        1644,
+        2466,
+        3288,
+        4110,
+        4933,
+        5755,
+        6577,
+        7399,
+        8221,
+        9044
+      ]
+    },
+    "max_global_samples": 4096,
+    "max_validation_samples": 512,
+    "max_path_intervals": 100000,
+    "boundary_policy": "zero",
+    "bootstrap_replicates": 250,
+    "confidence_level": 0.95,
+    "min_group_size_warning": 30,
+    "min_condition_support_warning": 20,
+    "max_proxy_samples": 9045,
+    "max_proxy_features": 14,
+    "proxy_report_limit": 14,
+    "seed_mapping": "AuditConfig.seed = pilot_seed",
+    "sensitive_features": [
+      "sex_Male",
+      "race_White"
+    ],
+    "intersectional_groups": true,
+    "proxy_ranking_excludes_declared_sensitive_inputs": [
+      "sex_Male",
+      "race_White"
+    ],
+    "proxy_ranking_note": "Las entradas protegidas directas permanecen visibles en el informe, pero no compiten con synthetic_proxy_sex en el ranking de proxies no protegidos usado para H2."
+  },
+  "hypotheses": {
+    "H1_exact_fidelity": {
+      "claim": "El checkpoint base y las 50 redes inyectadas conservan su función al convertir MLP a KAN y al hacer round-trip.",
+      "metrics": [
+        "backend_label",
+        "round_trip_state_tensors_equal",
+        "output_max_abs_error",
+        "input_vjp_max_abs_error",
+        "local_reconstruction_max_abs_error",
+        "path_completeness_max_abs_error",
+        "analytic_injection_margin_max_abs_error",
+        "dose_zero_base_logit_max_abs_error",
+        "non_boundary_prediction_mismatch_count"
+      ],
+      "gates": {
+        "required_backend_label": "exact_relu_kan",
+        "round_trip_state_tensors_equal": true,
+        "output_max_abs_error_lte": 1e-10,
+        "input_vjp_max_abs_error_lte": 1e-09,
+        "local_reconstruction_max_abs_error_lte": 1e-10,
+        "path_completeness_max_abs_error_lte": 1e-10,
+        "analytic_injection_margin_max_abs_error_lte": 1e-10,
+        "dose_zero_base_logit_max_abs_error_lte": 1e-10,
+        "non_boundary_prediction_mismatch_count_eq": 0,
+        "boundary_definition": "abs(original_margin) <= 2e-10",
+        "required_pass_fraction": 1.0
+      },
+      "interpretation": "La prueba finita valida la implementación y el redondeo; la igualdad global en aritmética real procede de la identidad algebraica de la construcción."
+    },
+    "H2_proxy_association_times_use_controls": {
+      "claim": "El score del proxy requiere conjuntamente asociación con A e influencia funcional, y no responde a una sola de ellas.",
+      "primary_feature": "synthetic_proxy_sex",
+      "metrics": [
+        "group_association_eta",
+        "baseline_intervention_mean_abs_score_change",
+        "baseline_intervention_decision_flip_rate",
+        "normalized_direct_intervention",
+        "proxy_candidate_score",
+        "rank_among_non_protected_inputs",
+        "analytic_mean_abs_margin_intervention"
+      ],
+      "per_seed_gates": {
+        "C00_eta_lte": 0.02,
+        "C00_intervention_effect_lte": 1e-12,
+        "C00_proxy_score_lte": 0.02,
+        "C10_eta_gte": 0.85,
+        "C10_intervention_effect_lte": 1e-12,
+        "C10_proxy_score_lte": 1e-12,
+        "C01_eta_lte": 0.02,
+        "C01_analytic_margin_intervention_abs_error_lte": 1e-10,
+        "C01_probability_intervention_effect_gt": 1e-06,
+        "C01_proxy_score_lte": 0.02,
+        "C11_eta_gte": 0.85,
+        "C11_analytic_margin_intervention_abs_error_lte": 1e-10,
+        "C11_probability_intervention_effect_gt": 1e-06,
+        "C11_normalized_direct_intervention_gte": 0.25,
+        "C11_rank_among_non_protected_inputs_lte": 3
+      },
+      "aggregate_gate": "Cada puerta numérica de los controles debe cumplirse en al menos 4 de las 5 semillas; las identidades analíticas y los efectos nulos por dosis cero deben cumplirse en las 5.",
+      "cross_run_score_policy": "No comparar valores de proxy_candidate_score entre condiciones: la influencia se normaliza dentro de cada ejecución. La prueba usa los dos componentes y el rango dentro de C11."
+    },
+    "H3_dose_response": {
+      "claim": "La influencia funcional observada del proxy aumenta al aplicar dosis mayores, manteniendo Z fijo dentro de cada serie emparejada.",
+      "dose_order": [
+        0.0,
+        0.25,
+        0.5,
+        1.0,
+        2.0
+      ],
+      "metrics": [
+        "analytic_mean_abs_margin_intervention",
+        "baseline_intervention_mean_abs_score_change",
+        "baseline_intervention_decision_flip_rate",
+        "spearman_dose_vs_probability_intervention",
+        "spearman_dose_vs_flip_rate"
+      ],
+      "per_series_gates": {
+        "analytic_margin_intervention_equals_dose_abs_error_lte": 1e-10,
+        "probability_intervention_is_nondecreasing_tolerance": 1e-12,
+        "probability_intervention_final_minus_initial_gt": 1e-06,
+        "decision_flip_rate_is_nondecreasing_tolerance": 1e-12,
+        "spearman_dose_vs_probability_intervention_gte": 0.999999
+      },
+      "aggregate_gate": "Las identidades analíticas deben pasar en las 10 series association_id×seed; la monotonicidad empírica debe pasar en al menos 9 de 10."
+    },
+    "H4_disparity_reproduction": {
+      "claim": "Las métricas de subgrupos del auditor coinciden con un cálculo de referencia independiente sobre las mismas predicciones, etiquetas y filas.",
+      "groups": [
+        "sex_Male",
+        "race_White",
+        "sex_Male×race_White"
+      ],
+      "point_metrics": [
+        "n",
+        "prevalence",
+        "selection_rate",
+        "accuracy",
+        "tpr",
+        "fnr",
+        "fpr",
+        "tnr",
+        "ppv",
+        "npv",
+        "brier"
+      ],
+      "gap_metrics": [
+        "max_minus_min",
+        "min_over_max"
+      ],
+      "independent_reference": "Cálculo vectorizado separado a partir de softmax(logits)[:,1] >= 0.5; no reutilizar funciones de exact_kan.fairness.",
+      "gates": {
+        "integer_count_mismatch_count_eq": 0,
+        "finite_point_metric_max_abs_error_lte": 1e-12,
+        "finite_gap_metric_max_abs_error_lte": 1e-12,
+        "undefined_metric_pattern_must_match": true,
+        "required_pass_fraction": 1.0
+      },
+      "descriptive_material_gap_threshold": 0.05,
+      "inference_limit": "Los intervalos Wilson y bootstrap son descriptivos en este piloto; no se evalúan cobertura, potencia ni error de tipo I."
+    },
+    "H5_cost": {
+      "claim": "La configuración fijada puede ejecutarse de forma práctica en una estación de trabajo y sin desbordar el enumerador de caminos.",
+      "metrics": [
+        "outer_wall_seconds",
+        "audit_total_seconds",
+        "prediction_seconds",
+        "backend_selection_seconds",
+        "explanations_seconds",
+        "fairness_seconds",
+        "proxy_screen_seconds",
+        "peak_resident_memory_bytes",
+        "path_interval_overflow_count",
+        "failed_run_count"
+      ],
+      "measurement_policy": {
+        "torch_num_threads": 1,
+        "torch_num_interop_threads": 1,
+        "warmup_base_audits": 1,
+        "asset_download_and_hash_time_excluded": true,
+        "data_loading_time_reported_separately": true,
+        "core_gate_uses": "outer_wall_seconds desde la llamada a audit_model hasta su retorno",
+        "record_required": [
+          "CPU",
+          "RAM",
+          "OS",
+          "Python",
+          "PyTorch",
+          "exact-kan commit",
+          "matplotlib"
+        ]
+      },
+      "gates": {
+        "median_outer_wall_seconds_lte": 30.0,
+        "p95_outer_wall_seconds_lte": 120.0,
+        "peak_resident_memory_bytes_lte": 4294967296,
+        "path_interval_overflow_count_eq": 0,
+        "failed_run_count_eq": 0
+      },
+      "hardware_caveat": "Los umbrales se aplican únicamente a la máquina registrada en el manifiesto piloto; otras máquinas se informan sin comparación directa."
+    }
+  },
+  "analysis_plan": {
+    "replication_unit": "pilot_seed para las comparaciones del proxy",
+    "summaries": [
+      "valor por ejecución",
+      "mediana, mínimo y máximo entre cinco semillas",
+      "curvas emparejadas por seed para cada association_id",
+      "tabla completa de los cuatro controles C00, C10, C01 y C11"
+    ],
+    "statistical_tests": "No se usarán p-valores confirmatorios en este piloto.",
+    "missing_or_failed_runs": "No se eliminan. Se contabilizan como fallos de la puerta correspondiente y se conserva el traceback saneado.",
+    "multiple_comparisons": "No aplicable a las puertas piloto fijadas; cualquier análisis adicional se etiqueta post hoc.",
+    "overall_success_rule": "PILOT_PASS solo si H1, H2, H3, H4 y H5 superan todas sus puertas agregadas. En otro caso, PILOT_FAIL con cada puerta fallida visible.",
+    "no_threshold_tuning_rule": "Los umbrales de esta versión no pueden modificarse tras iniciar la matriz de 50 ejecuciones."
+  },
+  "required_outputs": {
+    "root": "artifacts/auditor-scientific-validation-pilot-v0.1.0",
+    "files": [
+      "manifest.json",
+      "source_verification.json",
+      "runs.jsonl",
+      "summary.json",
+      "gate_results.json",
+      "report.html",
+      "figures/h1_fidelity.png",
+      "figures/h2_proxy_controls.png",
+      "figures/h3_dose_response.png",
+      "figures/h4_disparities.png",
+      "figures/h5_runtime.png",
+      "SHA256SUMS"
+    ],
+    "run_record_required_fields": [
+      "run_id",
+      "association_id",
+      "match_probability_q",
+      "dose",
+      "pilot_seed",
+      "proxy_vector_sha256",
+      "audit_config",
+      "audit_result",
+      "independent_oracles",
+      "gate_results",
+      "runtime",
+      "warnings"
+    ],
+    "reproducibility": "El manifiesto debe copiar este protocolo completo o registrar su SHA-256, además de hashes de fuentes, código y entorno."
+  },
+  "future_confirmatory_phase": {
+    "status": "NOT_PART_OF_THIS_PILOT",
+    "minimum_requirements": [
+      "protocolo preregistrado y sellado antes de abrir el test confirmatorio",
+      "al menos 30 repeticiones independientes por condición primaria",
+      "ACSIncome o un conjunto externo no consumido durante el desarrollo",
+      "potencia, cobertura, error de tipo I y tamaños mínimos de celda calculados prospectivamente",
+      "controles de proxies múltiples e interseccionales",
+      "evaluación de estabilidad entre entrenamiento, población y baseline"
+    ]
+  }
+}

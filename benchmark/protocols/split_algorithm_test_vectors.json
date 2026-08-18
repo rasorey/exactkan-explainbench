@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "artifact": "ACSIncome household split test vectors",
+  "synthetic_only": true,
+  "algorithm": {
+    "payload": "UTF-8('ACSIncome-v1|2018|1-Year|CA|' + household_key)",
+    "digest": "SHA-256",
+    "integer": "unsigned big-endian integer encoded by digest bytes 0..7",
+    "bucket": "integer modulo 10000",
+    "partitions": {
+      "train": "0..6999",
+      "validation": "7000..8499",
+      "test": "8500..9999"
+    }
+  },
+  "vectors": [
+    {
+      "household_key": "06:SYNTHETIC-0005934",
+      "sha256": "d324764d44d3aae0459af2780f9b752e1718d6f5d50face760af677a2f9c8888",
+      "first_eight_bytes_hex": "d324764d44d3aae0",
+      "bucket": 0,
+      "split": "train"
+    },
+    {
+      "household_key": "06:SYNTHETIC-0010484",
+      "sha256": "d0d1b4c5a0852c6783fdc94e39d46da93e8afdc6d15cb2cb5248588231347c07",
+      "first_eight_bytes_hex": "d0d1b4c5a0852c67",
+      "bucket": 6999,
+      "split": "train"
+    },
+    {
+      "household_key": "06:SYNTHETIC-0004796",
+      "sha256": "4ec576f5286453b86391e411b01e6d0e0239cffee8d25b709ccbf8b182d89bfb",
+      "first_eight_bytes_hex": "4ec576f5286453b8",
+      "bucket": 7000,
+      "split": "validation"
+    },
+    {
+      "household_key": "06:SYNTHETIC-0004685",
+      "sha256": "afb84bfc100bedb39a164f205f6c8a27ae3115378711baab7dae9927b61969fb",
+      "first_eight_bytes_hex": "afb84bfc100bedb3",
+      "bucket": 8499,
+      "split": "validation"
+    },
+    {
+      "household_key": "06:SYNTHETIC-0004823",
+      "sha256": "6505f565c47e26441a5ae93da5d2c56bd36ab8798b031d168005eaea67b6a008",
+      "first_eight_bytes_hex": "6505f565c47e2644",
+      "bucket": 8500,
+      "split": "test"
+    },
+    {
+      "household_key": "06:SYNTHETIC-0002268",
+      "sha256": "4dc5d4b5225a427f86aa1b83793346fca5f8cb2dd34bde4a16815be244ac0d51",
+      "first_eight_bytes_hex": "4dc5d4b5225a427f",
+      "bucket": 9999,
+      "split": "test"
+    }
+  ]
+}

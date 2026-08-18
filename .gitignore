@@ -11,3 +11,7 @@ dist/
 build/
 *.egg-info/
 artifacts/
+output/
+tmp/
+private_data/
+private_runs/

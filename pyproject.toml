@@ -28,6 +28,9 @@ benchmark = [
     "sentencepiece>=0.2",
     "transformers>=4.45,<6",
 ]
+audit = [
+    "matplotlib>=3.8",
+]
 test = [
     "pytest>=8",
 ]
